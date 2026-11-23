@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPERACIÓN: CASA RURAL | Próximamente</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cinzel (Épica), Inter (Limpia), Space Grotesk (Etiquetas/Datos modernos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@300;400;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        epic: ['Cinzel', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        label: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        ember: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            900: '#78350f',
+                        },
+                        night: {
+                            900: '#0a0b0e',
+                            950: '#050608',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados para atmósfera y animaciones táctiles */
+        body {
+            background-color: #050608;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        /* Resplandor de hoguera en el fondo */
+        .campfire-glow {
+            background: radial-gradient(circle at 50% 85%, rgba(217, 119, 6, 0.22) 0%, rgba(120, 53, 15, 0.08) 40%, rgba(5, 6, 8, 1) 80%);
+        }
+
+        /* Efecto de texto censurado */
+        .redacted {
+            background-color: #1f2937;
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            color: transparent;
+            border-radius: 6px;
+            user-select: none;
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            padding: 1px 10px;
+            vertical-align: middle;
+        }
+        .redacted::after {
+            content: 'CONFIDENCIAL';
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            color: #fbbf24;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        /* Animación de vibración al tocar algo bloqueado */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .shake-error {
+            animation: shake 0.4s ease-in-out;
+            border-color: #ef4444 !important;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.3) !important;
+        }
+
+        /* Glassmorphism oscuro */
+        .glass-card {
+            background: rgba(17, 24, 39, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(251, 191, 36, 0.15);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-ember-500 selection:text-black">
+
+    <!-- =====================================================================
+         ZONA DE CONFIGURACIÓN RÁPIDA (EDITA AQUÍ TUS DATOS)
+         ===================================================================== -->
+    <script>
+        const CONFIG_VIAJE = {
+            // Título principal de la pantalla
+            tituloPrincipal: "OPERACIÓN: RÓCALO 2027",
+            // Subtítulo superior
+            etiquetaSuperior: "EXPEDIENTE SECRETO // PRÓXIMAMENTE",
+            // Fecha objetivo para la cuenta atrás (Formato: "YYYY-MM-DDTHH:MM:SS")
+            // Si pones null, se calculará automáticamente 45 días desde hoy
+            fechaObjetivo: "2027-01-22T00:00:00"
+        };
+    </script>
+
+    <!-- Lienzo de partículas (Chispas de hoguera y luciérnagas) -->
+    <canvas id="particles-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Barra Superior Flotante: Estado de la misión -->
+    <header class="fixed top-0 inset-x-0 z-40 px-4 py-4 sm:px-8 flex justify-between items-center bg-gradient-to-b from-night-950/90 to-transparent pointer-events-none">
+        <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-ember-500 animate-ping"></span>
+            <span class="font-label font-semibold text-xs sm:text-sm text-ember-400 tracking-[0.18em] uppercase">Señal Encriptada</span>
+        </div>
+        <span class="font-label font-semibold text-xs text-gray-400 tracking-[0.15em] uppercase hidden sm:inline">Acceso Restringido</span>
+    </header>
+
+    <!-- Contenedor Principal -->
+    <main class="relative z-10 campfire-glow min-h-screen flex flex-col items-center">
+
+        <!-- SECCIÓN 1: HERO & CUENTA ATRÁS -->
+        <section class="w-full max-w-5xl mx-auto px-4 pt-28 pb-16 sm:pt-36 sm:pb-24 text-center flex flex-col items-center">
+            
+            <!-- Etiqueta Superior -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-ember-500/30 bg-ember-500/10 text-ember-400 font-label font-semibold text-xs sm:text-sm tracking-[0.16em] uppercase mb-6 animate-float">
+                <i class="fa-solid fa-fire text-ember-500"></i>
+                <span id="ui-etiqueta">EXPEDIENTE SECRETO // PRÓXIMAMENTE</span>
+            </div>
+
+            <!-- Título Épico -->
+            <h1 id="ui-titulo" class="font-epic font-black text-4xl sm:text-6xl md:text-7xl tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-white via-amber-100 to-ember-500 drop-shadow-[0_5px_25px_rgba(245,158,11,0.3)] mb-4 leading-tight">
+                OPERACIÓN: RÓCALO 27
+            </h1>
+
+            <!-- Badge Destacado PRÓXIMAMENTE -->
+            <div class="mb-6">
+                <span class="font-label font-bold text-sm sm:text-base tracking-[0.35em] uppercase text-ember-400/90 border-y border-ember-500/30 py-1 px-4">
+                    PRÓXIMAMENTE
+                </span>
+            </div>
+
+            <!-- Subtítulo Misterioso -->
+            <p class="max-w-2xl text-gray-300 text-base sm:text-xl font-light leading-relaxed mb-10">
+                Ubicación desconocida. Temática clasificada. 
+                <span class="text-ember-400 font-semibold block sm:inline mt-1 sm:mt-0">Solo tienes que reservar la fecha.</span>
+            </p>
+
+            <!-- Contador Regresivo -->
+            <div class="w-full max-w-2xl mb-12">
+                <p class="font-label font-semibold text-xs text-gray-400 uppercase tracking-[0.22em] mb-4">Tiempo estimado para el despliegue</p>
+                <div class="grid grid-cols-4 gap-2 sm:gap-4">
+                    <div class="glass-card rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-center">
+                        <span id="cd-days" class="font-label font-bold text-2xl sm:text-5xl text-white">00</span>
+                        <span class="text-[10px] sm:text-xs font-label font-semibold uppercase tracking-[0.16em] text-ember-400 mt-1">Días</span>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-center">
+                        <span id="cd-hours" class="font-label font-bold text-2xl sm:text-5xl text-white">00</span>
+                        <span class="text-[10px] sm:text-xs font-label font-semibold uppercase tracking-[0.16em] text-ember-400 mt-1">Horas</span>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-center">
+                        <span id="cd-minutes" class="font-label font-bold text-2xl sm:text-5xl text-white">00</span>
+                        <span class="text-[10px] sm:text-xs font-label font-semibold uppercase tracking-[0.16em] text-ember-400 mt-1">Min</span>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-center">
+                        <span id="cd-seconds" class="font-label font-bold text-2xl sm:text-5xl text-ember-500">00</span>
+                        <span class="text-[10px] sm:text-xs font-label font-semibold uppercase tracking-[0.16em] text-ember-400 mt-1">Seg</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botón scroll suave -->
+            <a href="#archivos" class="text-gray-400 hover:text-ember-400 transition flex flex-col items-center gap-2 text-xs font-label font-semibold uppercase tracking-[0.18em]">
+                <span>Inspeccionar archivos</span>
+                <i class="fa-solid fa-chevron-down animate-bounce"></i>
+            </a>
+        </section>
+
+        <!-- SECCIÓN 2: ARCHIVOS CLASIFICADOS (PISTAS BLOQUEADAS) -->
+        <section id="archivos" class="w-full max-w-5xl mx-auto px-4 pt-12 pb-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 border-b border-gray-800 pb-4">
+                <div>
+                    <span class="font-label font-semibold text-xs text-ember-500 uppercase tracking-[0.18em]">Nivel de seguridad: Alto</span>
+                    <h2 class="font-epic text-2xl sm:text-3xl font-bold text-white mt-1">Archivos de la Misión</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-gray-400 font-sans mt-2 sm:mt-0">Toca cada dossier para intentar desclasificar</p>
+            </div>
+
+            <!-- Grid de Tarjetas Bloqueadas -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                
+                <!-- Tarjeta 1: Temática -->
+                <div onclick="intentarDesbloquear(this, 'Información clasificada: La temática está en fase de diseño secreto. Se revelará pronto...')" 
+                     class="dossier-card glass-card rounded-2xl p-6 cursor-pointer hover:border-ember-500/40 transition-all group relative overflow-hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-ember-500/10 border border-ember-500/30 flex items-center justify-center text-ember-400 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-masks-theater"></i>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-md bg-red-500/10 border border-red-500/30 text-red-400 font-label font-bold text-[10px] tracking-[0.14em] uppercase flex items-center gap-1.5">
+                            <i class="fa-solid fa-lock"></i> Bloqueado
+                        </span>
+                    </div>
+                    <h3 class="font-bold text-lg text-white mb-2">01 // La Temática</h3>
+                    <p class="text-sm text-gray-400 mb-4 leading-relaxed">
+                        Este año no será un viaje normal. Habrá <span class="redacted">SORPRESA</span>.
+                    </p>
+                    <div class="card-status font-label font-medium text-xs text-ember-400/80 flex items-center gap-2 tracking-wide">
+                        <i class="fa-solid fa-fingerprint"></i> <span>Pulsa para consultar estado</span>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Ubicación -->
+                <div onclick="intentarDesbloquear(this, 'Información clasificada: Coordenadas encriptadas. Se revelarán pronto...')" 
+                     class="dossier-card glass-card rounded-2xl p-6 cursor-pointer hover:border-ember-500/40 transition-all group relative overflow-hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-ember-500/10 border border-ember-500/30 flex items-center justify-center text-ember-400 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-md bg-red-500/10 border border-red-500/30 text-red-400 font-label font-bold text-[10px] tracking-[0.14em] uppercase flex items-center gap-1.5">
+                            <i class="fa-solid fa-lock"></i> Bloqueado
+                        </span>
+                    </div>
+                    <h3 class="font-bold text-lg text-white mb-2">02 // El Refugio</h3>
+                    <p class="text-sm text-gray-400 mb-4 leading-relaxed">
+                        Una casa rural aislada con <span class="redacted">CHIMENEA</span> para todos.
+                    </p>
+                    <div class="card-status font-label font-medium text-xs text-ember-400/80 flex items-center gap-2 tracking-wide">
+                        <i class="fa-solid fa-fingerprint"></i> <span>Pulsa para rastrear coordenadas</span>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Reglas / Sorpresas -->
+                <div onclick="intentarDesbloquear(this, 'Información clasificada: Las reglas y sorpresas se desbloquearán antes de partir...')" 
+                     class="dossier-card glass-card rounded-2xl p-6 cursor-pointer hover:border-ember-500/40 transition-all group relative overflow-hidden sm:col-span-2 lg:col-span-1">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-ember-500/10 border border-ember-500/30 flex items-center justify-center text-ember-400 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-scroll"></i>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-md bg-red-500/10 border border-red-500/30 text-red-400 font-label font-bold text-[10px] tracking-[0.14em] uppercase flex items-center gap-1.5">
+                            <i class="fa-solid fa-lock"></i> Bloqueado
+                        </span>
+                    </div>
+                    <h3 class="font-bold text-lg text-white mb-2">03 // Reglas y Sorpresas</h3>
+                    <p class="text-sm text-gray-400 mb-4 leading-relaxed">
+                        El equipo titular está convocado. Habrá <span class="redacted">DESAFÍOS</span> y cero excusas.
+                    </p>
+                    <div class="card-status font-label font-medium text-xs text-ember-400/80 flex items-center gap-2 tracking-wide">
+                        <i class="fa-solid fa-fingerprint"></i> <span>Pulsa para desclasificar</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="w-full text-center py-10 px-4 border-t border-gray-900 mt-auto">
+            <p class="font-label font-medium text-xs text-gray-500 tracking-[0.2em] uppercase">
+                Próximamente más información en el grupo oficial // Mantente alerta
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- Notificación Toast Flotante (Para mensajes de archivos bloqueados) -->
+    <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-md pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+        <div class="bg-night-900/95 border border-ember-500/50 text-white px-4 py-3.5 rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.85)] flex items-center gap-3 backdrop-blur-md">
+            <div class="w-8 h-8 rounded-full bg-ember-500/20 text-ember-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <p id="toast-text" class="font-sans text-xs sm:text-sm text-gray-200 leading-snug"></p>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         LÓGICA INTERACTIVA Y PARTÍCULAS (JAVASCRIPT)
+         ===================================================================== -->
+    <script>
+        // 1. INICIALIZAR TEXTOS DESDE CONFIGURACIÓN
+        document.getElementById('ui-titulo').textContent = CONFIG_VIAJE.tituloPrincipal;
+        document.getElementById('ui-etiqueta').textContent = CONFIG_VIAJE.etiquetaSuperior;
+
+        // 2. CUENTA ATRÁS DINÁMICA
+        function iniciarCuentaAtras() {
+            let targetDate;
+            if (CONFIG_VIAJE.fechaObjetivo) {
+                targetDate = new Date(CONFIG_VIAJE.fechaObjetivo).getTime();
+            } else {
+                // Por defecto: 45 días desde el momento actual para generar expectación
+                const now = new Date();
+                now.setDate(now.getDate() + 45);
+                now.setHours(18, 0, 0, 0);
+                targetDate = now.getTime();
+            }
+
+            function actualizarReloj() {
+                const ahora = new Date().getTime();
+                const distancia = targetDate - ahora;
+
+                if (distancia < 0) {
+                    document.getElementById('cd-days').textContent = "00";
+                    document.getElementById('cd-hours').textContent = "00";
+                    document.getElementById('cd-minutes').textContent = "00";
+                    document.getElementById('cd-seconds').textContent = "00";
+                    return;
+                }
+
+                const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+                const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+                const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+                document.getElementById('cd-days').textContent = String(dias).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(horas).padStart(2, '0');
+                document.getElementById('cd-minutes').textContent = String(minutos).padStart(2, '0');
+                document.getElementById('cd-seconds').textContent = String(segundos).padStart(2, '0');
+            }
+
+            actualizarReloj();
+            setInterval(actualizarReloj, 1000);
+        }
+
+        // 3. INTERACCIÓN CON ARCHIVOS CLASIFICADOS
+        let toastTimeout;
+        function intentarDesbloquear(elemento, mensaje) {
+            // Efecto de vibración en la tarjeta
+            elemento.classList.remove('shake-error');
+            void elemento.offsetWidth; // Reiniciar animación CSS
+            elemento.classList.add('shake-error');
+
+            // Mostrar notificación toast
+            const toast = document.getElementById('toast-notification');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = mensaje;
+
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 3500);
+        }
+
+        // 4. SISTEMA DE PARTÍCULAS EN CANVAS (LUCIÉRNAGAS Y CHISPAS DE HOGUERA)
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor(x, y) {
+                this.x = x !== undefined ? x : Math.random() * canvas.width;
+                this.y = y !== undefined ? y : canvas.height + Math.random() * 100;
+                
+                // Flotación suave hacia arriba como brasas/luciérnagas
+                this.vx = (Math.random() - 0.5) * 0.6;
+                this.vy = -(Math.random() * 0.8 + 0.2);
+                this.size = Math.random() * 2.5 + 0.8;
+                this.life = Math.random() * 0.7 + 0.3;
+                this.wobble = Math.random() * Math.PI * 2;
+
+                // Colores cálidos: ámbar, oro, naranja fuego
+                const colors = ['#fbbf24', '#f59e0b', '#d97706', '#fef08a'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+
+            update() {
+                this.wobble += 0.02;
+                this.x += this.vx + Math.sin(this.wobble) * 0.3;
+                this.y += this.vy;
+
+                // Reciclar partícula al salir por arriba
+                if (this.y < -10) {
+                    this.y = canvas.height + 10;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.life);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // Poblar partículas ambientales iniciales
+        for (let i = 0; i < 55; i++) {
+            particles.push(new Particle(Math.random() * canvas.width, Math.random() * canvas.height));
+        }
+
+        function animarParticulas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+            }
+            requestAnimationFrame(animarParticulas);
+        }
+
+        // Arrancar todo al cargar la ventana
+        window.onload = function() {
+            iniciarCuentaAtras();
+            animarParticulas();
+        };
+    </script>
+</body>
+</html>
