@@ -126,8 +126,15 @@
             // Subtítulo superior
             etiquetaSuperior: "EXPEDIENTE SECRETO // PRÓXIMAMENTE",
             // Fecha objetivo para la cuenta atrás (Formato: "YYYY-MM-DDTHH:MM:SS")
-            // Si pones null, se calculará automáticamente 45 días desde hoy
-            fechaObjetivo: "2027-01-22T00:00:00"
+            fechaObjetivo: "2027-01-22T00:00:00",
+
+            // --- CONFIGURACIÓN DEL RANKING (GOOGLE SHEETS) ---
+            // 1. Pon true cuando quieras que todo el mundo lo vea sin contraseña
+            rankingPublico: false,
+            // 2. Contraseña para abrirlo mientras esté privado (no distingue mayúsculas/minúsculas)
+            passwordRanking: "ROCALO2027",
+            // 3. Pega aquí el enlace CSV de Google Sheets (Archivo > Compartir > Publicar en la web > .csv)
+            sheetCsvUrl: "PEGA_AQUI_TU_ENLACE_CSV_DE_GOOGLE_SHEETS"
         };
     </script>
 
@@ -213,8 +220,8 @@
                 <p class="text-xs sm:text-sm text-gray-400 font-sans mt-2 sm:mt-0">Toca cada dossier para intentar desclasificar</p>
             </div>
 
-            <!-- Grid de Tarjetas Bloqueadas -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Grid de Tarjetas Bloqueadas (Ahora 2x2 en pantallas grandes) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 
                 <!-- Tarjeta 1: Temática -->
                 <div onclick="intentarDesbloquear(this, 'Información clasificada: La temática está en fase de diseño secreto. Se revelará pronto...')" 
@@ -258,7 +265,7 @@
 
                 <!-- Tarjeta 3: Reglas / Sorpresas -->
                 <div onclick="intentarDesbloquear(this, 'Información clasificada: Las reglas y sorpresas se desbloquearán antes de partir...')" 
-                     class="dossier-card glass-card rounded-2xl p-6 cursor-pointer hover:border-ember-500/40 transition-all group relative overflow-hidden sm:col-span-2 lg:col-span-1">
+                     class="dossier-card glass-card rounded-2xl p-6 cursor-pointer hover:border-ember-500/40 transition-all group relative overflow-hidden">
                     <div class="flex justify-between items-start mb-4">
                         <div class="w-10 h-10 rounded-xl bg-ember-500/10 border border-ember-500/30 flex items-center justify-center text-ember-400 group-hover:scale-110 transition">
                             <i class="fa-solid fa-scroll"></i>
@@ -276,7 +283,56 @@
                     </div>
                 </div>
 
+                <!-- Tarjeta 4: TERMINAL DE PUNTUACIÓN (PROTEGIDA CON CONTRASEÑA O PÚBLICA) -->
+                <div id="card-ranking-trigger" onclick="abrirModalRanking()" 
+                     class="dossier-card glass-card rounded-2xl p-6 cursor-pointer hover:border-ember-500/40 transition-all group relative overflow-hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-ember-500/10 border border-ember-500/30 flex items-center justify-center text-ember-400 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-ranking-star"></i>
+                        </div>
+                        <span id="badge-ranking" class="px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-amber-400 font-label font-bold text-[10px] tracking-[0.14em] uppercase flex items-center gap-1.5">
+                            <i class="fa-solid fa-key"></i> Acceso con Clave
+                        </span>
+                    </div>
+                    <h3 class="font-bold text-lg text-white mb-2">04 // Terminal de Agentes</h3>
+                    <p class="text-sm text-gray-400 mb-4 leading-relaxed">
+                        Clasificación en tiempo real y registro de <span class="redacted">PUNTOS</span> de cada agente.
+                    </p>
+                    <div class="card-status font-label font-medium text-xs text-ember-400/80 flex items-center gap-2 tracking-wide">
+                        <i class="fa-solid fa-terminal"></i> <span id="texto-trigger-ranking">Introducir código de autorización</span>
+                    </div>
+                </div>
+
             </div>
+
+            <!-- =================================================================
+                 SECCIÓN DESPLEGABLE DEL RANKING EN VIVO (OCULTA HASTA DESBLOQUEAR)
+                 ================================================================= -->
+            <div id="seccion-ranking-vivo" class="hidden mt-8 glass-card rounded-2xl p-6 sm:p-8 border border-ember-500/40 shadow-[0_0_30px_rgba(245,158,11,0.12)] transition-all">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-800 pb-4 mb-6">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                            <span class="font-label font-bold text-xs text-emerald-400 tracking-[0.18em] uppercase">Conexión Satélite Activa</span>
+                        </div>
+                        <h3 class="font-epic text-xl sm:text-2xl font-bold text-white mt-1">Clasificación de Agentes</h3>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="ultima-actualizacion" class="font-label text-xs text-gray-400">Sincronizando...</span>
+                        <button onclick="actualizarRanking()" title="Actualizar ahora" class="w-8 h-8 rounded-lg bg-ember-500/10 border border-ember-500/30 text-ember-400 hover:bg-ember-500 hover:text-black transition flex items-center justify-center">
+                            <i class="fa-solid fa-rotate-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Lista dinámica donde se pintan los nombres y puntos del Excel -->
+                <div id="ranking-list" class="space-y-3">
+                    <div class="text-center py-8 text-gray-400 font-label text-sm">
+                        <i class="fa-solid fa-circle-notch fa-spin text-ember-400 mr-2"></i> Descifrando base de datos...
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- FOOTER -->
@@ -287,6 +343,35 @@
         </footer>
 
     </main>
+
+    <!-- MODAL DE CONTRASEÑA PARA EL RANKING -->
+    <div id="modal-password" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm px-4">
+        <div id="modal-password-box" class="glass-card w-full max-w-md rounded-2xl p-6 sm:p-8 border border-ember-500/40 relative">
+            <button onclick="cerrarModalRanking()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            
+            <div class="w-12 h-12 rounded-2xl bg-ember-500/10 border border-ember-500/30 flex items-center justify-center text-ember-400 mb-4">
+                <i class="fa-solid fa-shield-halved text-xl"></i>
+            </div>
+            
+            <h3 class="font-epic text-xl font-bold text-white mb-1">Terminal Restringida</h3>
+            <p class="text-sm text-gray-400 mb-5">Introduce la clave de acceso para visualizar la tabla de puntuaciones en vivo.</p>
+            
+            <form onsubmit="verificarPassword(event)" class="space-y-4">
+                <div>
+                    <input type="password" id="input-password-ranking" placeholder="CLAVE DE ACCESO" autocomplete="off"
+                           class="w-full bg-night-950/90 border border-gray-700 focus:border-ember-500 rounded-xl px-4 py-3 text-white font-label tracking-[0.2em] uppercase text-center outline-none transition">
+                    <p id="error-password-msg" class="text-xs text-red-400 font-label mt-2 hidden text-center">
+                        <i class="fa-solid fa-triangle-exclamation mr-1"></i> Clave incorrecta. Acceso denegado.
+                    </p>
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-ember-600 to-ember-500 hover:from-ember-500 hover:to-ember-400 text-black font-label font-bold text-sm uppercase tracking-[0.18em] py-3 rounded-xl transition shadow-lg shadow-ember-500/20">
+                    Desbloquear Terminal
+                </button>
+            </form>
+        </div>
+    </div>
 
     <!-- Notificación Toast Flotante (Para mensajes de archivos bloqueados) -->
     <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-md pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
@@ -312,7 +397,6 @@
             if (CONFIG_VIAJE.fechaObjetivo) {
                 targetDate = new Date(CONFIG_VIAJE.fechaObjetivo).getTime();
             } else {
-                // Por defecto: 45 días desde el momento actual para generar expectación
                 const now = new Date();
                 now.setDate(now.getDate() + 45);
                 now.setHours(18, 0, 0, 0);
@@ -349,12 +433,10 @@
         // 3. INTERACCIÓN CON ARCHIVOS CLASIFICADOS
         let toastTimeout;
         function intentarDesbloquear(elemento, mensaje) {
-            // Efecto de vibración en la tarjeta
             elemento.classList.remove('shake-error');
-            void elemento.offsetWidth; // Reiniciar animación CSS
+            void elemento.offsetWidth;
             elemento.classList.add('shake-error');
 
-            // Mostrar notificación toast
             const toast = document.getElementById('toast-notification');
             const toastText = document.getElementById('toast-text');
             toastText.textContent = mensaje;
@@ -369,7 +451,155 @@
             }, 3500);
         }
 
-        // 4. SISTEMA DE PARTÍCULAS EN CANVAS (LUCIÉRNAGAS Y CHISPAS DE HOGUERA)
+        // 4. LÓGICA DEL RANKING CON CONTRASEÑA Y CONEXIÓN A GOOGLE SHEETS
+        let rankingDesbloqueado = false;
+        let intervaloRanking = null;
+
+        function comprobarEstadoInicialRanking() {
+            const params = new URLSearchParams(window.location.search);
+            const enlaceDirecto = params.get('ranking') === '1';
+
+            if (CONFIG_VIAJE.rankingPublico || enlaceDirecto) {
+                desbloquearSeccionRanking(false);
+            }
+        }
+
+        function abrirModalRanking() {
+            if (rankingDesbloqueado) {
+                document.getElementById('seccion-ranking-vivo').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+            const modal = document.getElementById('modal-password');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('input-password-ranking').value = '';
+            document.getElementById('error-password-msg').classList.add('hidden');
+            setTimeout(() => document.getElementById('input-password-ranking').focus(), 100);
+        }
+
+        function cerrarModalRanking() {
+            const modal = document.getElementById('modal-password');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function verificarPassword(e) {
+            e.preventDefault();
+            const input = document.getElementById('input-password-ranking').value.trim().toUpperCase();
+            const claveCorrecta = CONFIG_VIAJE.passwordRanking.trim().toUpperCase();
+
+            if (input === claveCorrecta) {
+                cerrarModalRanking();
+                desbloquearSeccionRanking(true);
+            } else {
+                const box = document.getElementById('modal-password-box');
+                box.classList.remove('shake-error');
+                void box.offsetWidth;
+                box.classList.add('shake-error');
+                document.getElementById('error-password-msg').classList.remove('hidden');
+            }
+        }
+
+        function desbloquearSeccionRanking(hacerScroll) {
+            rankingDesbloqueado = true;
+
+            // Actualizar aspecto de la tarjeta 04
+            const badge = document.getElementById('badge-ranking');
+            badge.className = "px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-label font-bold text-[10px] tracking-[0.14em] uppercase flex items-center gap-1.5";
+            badge.innerHTML = '<i class="fa-solid fa-lock-open"></i> Desclasificado';
+            document.getElementById('texto-trigger-ranking').textContent = "Terminal activa abajo";
+
+            // Mostrar el panel del ranking
+            const seccion = document.getElementById('seccion-ranking-vivo');
+            seccion.classList.remove('hidden');
+
+            if (hacerScroll) {
+                seccion.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            // Cargar datos por primera vez y programar refresco cada 15s
+            actualizarRanking();
+            if (!intervaloRanking) {
+                intervaloRanking = setInterval(actualizarRanking, 15000);
+            }
+        }
+
+        async function actualizarRanking() {
+            const contenedor = document.getElementById('ranking-list');
+            const url = CONFIG_VIAJE.sheetCsvUrl;
+
+            // Si aún no has puesto el enlace de Google Sheets, muestra datos de prueba
+            if (!url || url.includes("PEGA_AQUI")) {
+                const datosDemo = [
+                    { nombre: "Agente 01 (Demo)", puntos: 450 },
+                    { nombre: "Agente 02 (Demo)", puntos: 320 },
+                    { nombre: "Agente 03 (Demo)", puntos: 180 }
+                ];
+                pintarJugadores(datosDemo, true);
+                return;
+            }
+
+            try {
+                const separador = url.includes('?') ? '&' : '?';
+                const response = await fetch(url + separador + "t=" + new Date().getTime());
+                const text = await response.text();
+
+                const filas = text.trim().split("\n").slice(1);
+                const jugadores = filas
+                    .map(fila => {
+                        // Soporta comas o punto y coma según configuración regional de Google Sheets
+                        const partes = fila.includes(";") ? fila.split(";") : fila.split(",");
+                        if (partes.length < 2) return null;
+                        const nombre = partes[0].replace(/"/g, "").trim();
+                        const puntos = parseInt(partes[1].replace(/"/g, "").trim(), 10) || 0;
+                        return nombre ? { nombre, puntos } : null;
+                    })
+                    .filter(Boolean);
+
+                // Ordenar de mayor a menor puntuación
+                jugadores.sort((a, b) => b.puntos - a.puntos);
+                pintarJugadores(jugadores, false);
+
+                const ahora = new Date();
+                document.getElementById('ultima-actualizacion').textContent = 
+                    `Actualizado: ${String(ahora.getHours()).padStart(2, '0')}:${String(ahora.getMinutes()).padStart(2, '0')}:${String(ahora.getSeconds()).padStart(2, '0')}`;
+
+            } catch (error) {
+                console.error("Error leyendo Google Sheets:", error);
+                contenedor.innerHTML = `<p class="text-center text-red-400 text-xs font-label py-4">Error de conexión con la hoja de cálculo. Revisa que esté publicada como CSV.</p>`;
+            }
+        }
+
+        function pintarJugadores(jugadores, esDemo) {
+            const contenedor = document.getElementById('ranking-list');
+            
+            let avisoDemo = esDemo 
+                ? `<div class="mb-3 px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-label text-center">Modo vista previa: pega tu enlace CSV de Google Sheets en CONFIG_VIAJE para ver datos reales.</div>` 
+                : '';
+
+            contenedor.innerHTML = avisoDemo + jugadores.map((j, index) => {
+                const esPrimero = index === 0;
+                const borde = esPrimero ? "border-ember-500 bg-ember-500/10" : "border-gray-800 bg-night-950/60";
+                const colorPos = esPrimero ? "text-ember-400" : "text-gray-500";
+                const colorNombre = esPrimero ? "text-white" : "text-gray-200";
+                const colorPuntos = esPrimero ? "text-ember-400" : "text-gray-300";
+
+                return `
+                    <div class="flex items-center justify-between px-4 py-3.5 rounded-xl border ${borde} transition-all">
+                        <div class="flex items-center gap-3.5">
+                            <span class="font-label font-bold text-sm ${colorPos} w-7">#0${index + 1}</span>
+                            <span class="font-sans font-semibold text-sm sm:text-base ${colorNombre} tracking-wide">${j.nombre}</span>
+                            ${esPrimero ? '<i class="fa-solid fa-crown text-ember-400 text-xs" title="Líder actual"></i>' : ''}
+                        </div>
+                        <div class="font-label font-bold text-sm sm:text-base ${colorPuntos}">
+                            ${j.puntos} <span class="text-xs font-normal opacity-75">PTS</span>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // 5. SISTEMA DE PARTÍCULAS EN CANVAS (LUCIÉRNAGAS Y CHISPAS DE HOGUERA)
         const canvas = document.getElementById('particles-canvas');
         const ctx = canvas.getContext('2d');
         let particles = [];
@@ -386,14 +616,12 @@
                 this.x = x !== undefined ? x : Math.random() * canvas.width;
                 this.y = y !== undefined ? y : canvas.height + Math.random() * 100;
                 
-                // Flotación suave hacia arriba como brasas/luciérnagas
                 this.vx = (Math.random() - 0.5) * 0.6;
                 this.vy = -(Math.random() * 0.8 + 0.2);
                 this.size = Math.random() * 2.5 + 0.8;
                 this.life = Math.random() * 0.7 + 0.3;
                 this.wobble = Math.random() * Math.PI * 2;
 
-                // Colores cálidos: ámbar, oro, naranja fuego
                 const colors = ['#fbbf24', '#f59e0b', '#d97706', '#fef08a'];
                 this.color = colors[Math.floor(Math.random() * colors.length)];
             }
@@ -403,7 +631,6 @@
                 this.x += this.vx + Math.sin(this.wobble) * 0.3;
                 this.y += this.vy;
 
-                // Reciclar partícula al salir por arriba
                 if (this.y < -10) {
                     this.y = canvas.height + 10;
                     this.x = Math.random() * canvas.width;
@@ -423,7 +650,6 @@
             }
         }
 
-        // Poblar partículas ambientales iniciales
         for (let i = 0; i < 55; i++) {
             particles.push(new Particle(Math.random() * canvas.width, Math.random() * canvas.height));
         }
@@ -441,6 +667,7 @@
         window.onload = function() {
             iniciarCuentaAtras();
             animarParticulas();
+            comprobarEstadoInicialRanking();
         };
     </script>
 </body>
