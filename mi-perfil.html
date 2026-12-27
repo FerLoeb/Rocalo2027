@@ -339,7 +339,7 @@ Aquí tienes `mi-perfil.html` ya corregido y limpio para copiar y pegar, con tu 
             <button type="submit" class="btn-madera">Entrar</button>
           </form>
           <div class="error" id="errorClave" role="alert"></div>
-          <p class="subtitulo" style="margin-top:14px;">Pruebas: <strong>DIEGO123</strong> · <strong>ELENA456</strong> · <strong>CARLOS789</strong></p>
+          <p class="subtitulo" style="margin-top:14px;">Ejemplo: <strong>DIEGO123</strong></p>
         </div>
 
         <!-- Ficha del jugador -->
@@ -399,38 +399,15 @@ Aquí tienes `mi-perfil.html` ya corregido y limpio para copiar y pegar, con tu 
           agente: "Diego T.",
           vivo: true,
           puntos: 800,
-          rol: "El Confidente",
-          rolDesc: "Conoces los rumores del callejón y sabes qué sobres circulan.",
-          objetivo: "Carlos M. (El Molinero)",
+          rol: "El Ejemplo",
+          rolDesc: "Sirves como de perfil de ejemplo para el resto de personas",
+          objetivo: "don Josepe (El Ejemplo2))",
           misiones: [
-            "Recuperar el saco en el Pozo Viejo (+100 pts)",
-            "Dejar el sobre lacrado en la plaza antes del anochecer (+100 pts)"
+            "Evitar que don Josepe te líe para mover un sofá (+100 pts)",
+            "Coordinar una hoja de cálculo de 15000 personas, ¡ánimo!(+100 pts)"
           ]
         },
-        ELENA456: {
-          agente: "Elena R.",
-          vivo: true,
-          puntos: 1100,
-          rol: "El Alguacil",
-          rolDesc: "Vigilas los movimientos de la noche y proteges los documentos.",
-          objetivo: "Javier S. (El Campanero)",
-          misiones: [
-            "Interrogar al tabernero sin levantar sospechas (+100 pts)",
-            "Conservar el libro parroquial hasta la cena (+100 pts)"
-          ]
-        },
-        CARLOS789: {
-          agente: "Carlos M.",
-          vivo: false,
-          puntos: 500,
-          rol: "El Molinero",
-          rolDesc: "Conoces los atajos entre eras y caminos de piedra.",
-          objetivo: "Lucía P. (La Botánica)",
-          misiones: [
-            "Entregar la harina marcada en el lavadero (+100 pts)"
-          ]
-        }
-      };
+            };
 
       const STORAGE_KEY = "pueblo_perfil_clave";
       let claveActiva = null;
