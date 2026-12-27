@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RÓCALO 2027</title>
+  <title>RÓCALO 2027 · Rumbo a Marzo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
       --madera-oscura: #1c130d;
-      --madera-media: #2b1d14;
       --madera-borde: #4b3423;
       --herraje: #7c674c;
       --pergamino: #ead8b7;
@@ -18,9 +17,8 @@
       --pergamino-sombra: #c5ad84;
       --tinta: #231810;
       --tinta-suave: #5a4635;
-      --vivo: #2f6b3c;
-      --muerto: #8f2d24;
       --bronce: #b68945;
+      --sello: #8f2d24;
     }
 
     * { box-sizing: border-box; }
@@ -53,48 +51,34 @@
     }
 
     .cabecera-inner {
-      max-width: 1180px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 8px 12px;
+      padding: 10px 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px 12px;
-    }
-
-    .marca {
-      display: flex;
-      flex-direction: column;
-      text-decoration: none;
-      color: #f7ecd6;
-      min-width: 0;
+      gap: 10px;
     }
 
     .marca-titulo {
       font-family: "Cinzel", Georgia, serif;
       font-weight: 900;
       font-size: 20px;
-      letter-spacing: 0.07em;
-      line-height: 1.05;
-      text-shadow: 0 2px 2px rgba(0, 0, 0, 0.8);
-      white-space: nowrap;
+      letter-spacing: 0.08em;
+      color: #f7ecd6;
+      text-decoration: none;
     }
 
-    .marca-sub {
-      font-size: 11px;
-      color: #cbb58d;
-      letter-spacing: 0.03em;
-      white-space: nowrap;
-    }
-
-    .nav-indice {
+    .nav-links {
       display: flex;
-      align-items: center;
-      gap: 4px;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
+    .nav-links::-webkit-scrollbar { display: none; }
 
-    .nav-indice a {
+    .nav-links a {
       text-decoration: none;
       color: #ead8b7;
       font-family: "Cinzel", serif;
@@ -104,70 +88,29 @@
       border-radius: 4px;
       border: 1px solid transparent;
       white-space: nowrap;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
-    .nav-indice a:hover,
-    .nav-indice a:focus-visible {
+    .nav-links a:hover {
       background: rgba(234, 216, 183, 0.12);
       border-color: var(--herraje);
-      color: #fff5e1;
-      outline: none;
     }
 
-    .btn-perfil {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      text-decoration: none;
-      font-family: "Cinzel", serif;
-      font-weight: 700;
-      font-size: 12.5px;
-      color: #f9efd9;
-      background: linear-gradient(180deg, #4b3523 0%, #2d1f14 100%);
-      border: 1px solid #9b7e58;
-      border-radius: 5px;
-      padding: 6px 11px;
-      white-space: nowrap;
-      box-shadow: inset 0 1px 0 rgba(255, 236, 198, 0.2), 0 3px 8px rgba(0, 0, 0, 0.5);
-    }
-
-    .btn-perfil:hover {
-      background: linear-gradient(180deg, #5c422c 0%, #372619 100%);
-    }
-
-    .perfil-meta {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      line-height: 1.1;
-    }
-
-    .perfil-estado-chip {
-      font-family: "Lora", serif;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      color: #d9c49e;
-    }
-
-    .tablero {
-      max-width: 1180px;
+    .contenedor {
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 16px 12px 48px;
+      padding: 20px 14px 52px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
     }
 
     .marco-madera {
       position: relative;
-      scroll-margin-top: 108px;
+      scroll-margin-top: 84px;
       background: linear-gradient(180deg, #352418 0%, #23170f 100%);
       border: 3px solid var(--madera-borde);
       border-radius: 6px;
-      padding: 18px;
+      padding: 20px 16px;
       box-shadow: inset 0 0 0 2px #140d08, 0 12px 26px rgba(0, 0, 0, 0.6);
     }
 
@@ -175,31 +118,68 @@
     .marco-madera::after {
       content: "";
       position: absolute;
-      top: 8px;
+      top: 9px;
       width: 9px;
       height: 9px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 35%, #d6be96, #5e4931 70%, #24190f);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
     }
-    .marco-madera::before { left: 8px; }
-    .marco-madera::after { right: 8px; }
+    .marco-madera::before { left: 9px; }
+    .marco-madera::after { right: 9px; }
 
-    .titulo-seccion {
-      margin: 0 0 4px;
+    h1, h2 {
+      margin: 0 0 6px;
       font-family: "Cinzel", serif;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
       color: #f6e8ce;
       text-align: center;
+      letter-spacing: 0.06em;
+    }
+    h1 { font-size: 26px; }
+    h2 { font-size: 20px; }
+
+    .sub {
+      margin: 0 0 16px;
+      text-align: center;
+      font-size: 13.5px;
+      color: #cbb58d;
     }
 
-    .subtitulo-seccion {
-      margin: 0 0 14px;
-      font-size: 13px;
-      color: #cbb58d;
+    .cuenta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(68px, 1fr));
+      gap: 10px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .unidad {
+      background: linear-gradient(180deg, var(--pergamino-claro) 0%, var(--pergamino) 70%, var(--pergamino-sombra) 100%);
+      color: var(--tinta);
+      border: 1px solid #967950;
+      border-radius: 4px;
+      padding: 14px 8px;
       text-align: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .unidad strong {
+      display: block;
+      font-family: "Cinzel", serif;
+      font-size: 28px;
+      line-height: 1.05;
+    }
+
+    .unidad span {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tinta-suave);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
     }
 
     .pergamino {
@@ -208,7 +188,7 @@
       color: var(--tinta);
       border: 1px solid #967950;
       border-radius: 3px;
-      padding: 18px 16px;
+      padding: 20px 16px 16px;
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(120, 86, 46, 0.16);
     }
 
@@ -222,667 +202,244 @@
       height: 11px;
       border-radius: 50%;
       background: radial-gradient(circle at 32% 32%, #e5c68d, #8d3124 72%, #3a120c);
-      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.65);
     }
 
     .pergamino h3 {
-      margin: 6px 0 8px;
+      margin: 4px 0 6px;
       font-family: "Fraunces", Georgia, serif;
       font-size: 17px;
-      color: var(--tinta);
     }
 
     .pergamino p {
-      margin: 0 0 8px;
+      margin: 0;
       font-size: 14px;
       line-height: 1.5;
       color: #352417;
     }
 
-    .pergamino p:last-child { margin-bottom: 0; }
-
-    .barra-controles {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 10px;
-      margin-bottom: 12px;
-    }
-
-    .grupo-botones {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .btn-tabla,
-    .btn-filtro {
-      cursor: pointer;
-      font-family: "Lora", serif;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #f4e7ce;
-      background: #2f2015;
-      border: 1px solid #8a704e;
-      border-radius: 4px;
-      padding: 6px 10px;
-      min-height: 34px;
-      white-space: nowrap;
-    }
-
-    .btn-tabla:hover,
-    .btn-filtro:hover {
-      background: #442f1f;
-    }
-
-    .btn-filtro.activo {
-      background: var(--pergamino);
-      color: var(--tinta);
-      border-color: var(--pergamino-claro);
-    }
-
-    .estado-sync {
-      font-size: 12px;
-      color: #e4d2b0;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .punto-vivo {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #67c97c;
+    .sello {
       display: inline-block;
-      flex-shrink: 0;
-    }
-
-    .input-buscar {
-      font-family: "Lora", serif;
-      font-size: 13px;
-      padding: 6px 10px;
-      border-radius: 4px;
-      border: 1px solid #7d6241;
-      background: #fdf7ea;
-      color: var(--tinta);
-      min-width: 190px;
-      min-height: 34px;
-    }
-
-    .tabla-wrap {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      background: var(--pergamino-claro);
-      border: 2px solid #8a6f49;
-      border-radius: 4px;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
-    }
-
-    table.ranking-individual {
-      width: 100%;
-      border-collapse: collapse;
-      color: var(--tinta);
-      font-size: 14px;
-    }
-
-    table.ranking-individual th,
-    table.ranking-individual td {
-      padding: 10px 12px;
-      border-bottom: 1px solid rgba(110, 82, 46, 0.28);
-      text-align: left;
-      white-space: nowrap;
-    }
-
-    table.ranking-individual th {
-      background: #3a2719;
-      color: #f6e8ce;
+      margin-top: 10px;
       font-family: "Cinzel", serif;
-      font-size: 12px;
-      letter-spacing: 0.05em;
-    }
-
-    table.ranking-individual tr:nth-child(even) td {
-      background: rgba(197, 173, 132, 0.25);
-    }
-
-    .badge-estado {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 3px;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-
-    .badge-vivo {
-      background: rgba(47, 107, 60, 0.16);
-      color: var(--vivo);
-      border: 1px solid rgba(47, 107, 60, 0.45);
-    }
-
-    .badge-muerto {
-      background: rgba(143, 45, 36, 0.16);
-      color: var(--muerto);
-      border: 1px solid rgba(143, 45, 36, 0.45);
-    }
-
-    #googleSheetHtmlSlot { margin-top: 14px; }
-    #googleSheetHtmlSlot:empty { display: none; }
-
-    .grid-misiones,
-    .grid-reglamento {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 14px;
-    }
-
-    .mision-pts {
-      display: inline-block;
-      margin-top: 8px;
-      font-family: "Cinzel", serif;
-      font-size: 12px;
-      font-weight: 700;
-      color: #5b3b14;
-      background: rgba(182, 137, 69, 0.24);
-      border: 1px solid rgba(122, 86, 38, 0.4);
       padding: 3px 8px;
       border-radius: 3px;
+      border: 1px solid rgba(143, 45, 36, 0.45);
+      color: var(--sello);
+      background: rgba(143, 45, 36, 0.1);
     }
 
-    .lista-reglas {
+    .sello.abierto {
+      color: #2f6b3c;
+      border-color: rgba(47, 107, 60, 0.45);
+      background: rgba(47, 107, 60, 0.12);
+    }
+
+    .lista-miembros {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .miembro {
+      background: rgba(245, 235, 212, 0.94);
+      color: var(--tinta);
+      border: 1px solid #967950;
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .lista-equipaje {
       margin: 6px 0 0;
       padding-left: 18px;
-      color: #352417;
       font-size: 14px;
-      line-height: 1.55;
+      line-height: 1.6;
+      color: #352417;
     }
 
-    @media (max-width: 640px) {
-      .cabecera-inner {
-        padding: 8px 10px;
-      }
+    .pie-oculto {
+      text-align: center;
+      font-size: 12px;
+      color: #9e8762;
+    }
 
-      .marca-titulo {
-        font-size: 17.5px;
-      }
+    .pie-oculto a,
+    .pie-oculto button {
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0;
+    }
 
-      .marca-sub {
-        display: none;
-      }
-
-      .btn-perfil {
-        padding: 5px 9px;
-        gap: 6px;
-        font-size: 12px;
-      }
-
-      .nav-indice {
-        order: 3;
-        width: 100%;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        padding-bottom: 2px;
-      }
-
-      .nav-indice::-webkit-scrollbar {
-        display: none;
-      }
-
-      .nav-indice a {
-        font-size: 12px;
-        padding: 5px 9px;
-      }
-
-      .tablero {
-        padding: 12px 8px 36px;
-        gap: 14px;
-      }
-
-      .marco-madera {
-        scroll-margin-top: 94px;
-        padding: 14px 10px;
-      }
-
-      .titulo-seccion {
-        font-size: 17.5px;
-      }
-
-      .barra-controles {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .grupo-botones {
-        flex: 1 1 auto;
-      }
-
-      .btn-filtro {
-        flex: 1 1 0;
-        text-align: center;
-      }
-
-      .estado-sync {
-        justify-content: space-between;
-      }
-
-      .input-buscar {
-        width: 100%;
-        min-width: 0;
-      }
-
-      table.ranking-individual {
-        font-size: 13px;
-      }
-
-      table.ranking-individual th,
-      table.ranking-individual td {
-        padding: 8px 8px;
-      }
-
-      .grid-misiones,
-      .grid-reglamento {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 520px) {
+      .cuenta-grid { gap: 6px; }
+      .unidad strong { font-size: 22px; }
+      h1 { font-size: 21px; }
     }
   </style>
 </head>
 <body>
   <header class="cabecera">
     <div class="cabecera-inner">
-      <a class="marca" href="#inicio">
-        <span class="marca-titulo">RÓCALO 2027</span>
-        <span class="marca-sub">Juego de Fin de Semana · Edición Nocturna</span>
-      </a>
-
-      <a class="btn-perfil" href="mi-perfil.html">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="12" cy="12" r="9.5" />
-          <circle cx="8.8" cy="10" r="1.2" fill="currentColor" stroke="none" />
-          <circle cx="15.2" cy="10" r="1.2" fill="currentColor" stroke="none" />
-          <path d="M8.3 15.2c1 1.4 2.3 2 3.7 2s2.7-.6 3.7-2" stroke-linecap="round" />
-        </svg>
-        <span class="perfil-meta">
-          <span id="cabeceraPerfilNombre">Perfil</span>
-          <span class="perfil-estado-chip" id="cabeceraPerfilEstado">Mi perfil</span>
-        </span>
-      </a>
-
-      <nav class="nav-indice" aria-label="Índice principal">
-        <a href="#inicio">Inicio</a>
-        <a href="#puntuacion">Puntuacion</a>
-        <a href="#secundarias">Misiones secundarias</a>
-        <a href="#reglamento">Reglamento</a>
+      <a class="marca-titulo" href="#inicio">RÓCALO 2027</a>
+      <nav class="nav-links" aria-label="Navegación previa">
+        <a href="#cuenta-atras">Cuenta atrás</a>
+        <a href="#miembros">Miembros</a>
+        <a href="#desvelos">Desvelos</a>
+        <a href="#preparativos">Preparativos</a>
       </nav>
     </div>
   </header>
 
-  <main class="tablero" id="inicio">
-    <section class="marco-madera" id="puntuacion" aria-label="Tabla de puntuación individual">
-      <h2 class="titulo-seccion">PUNTUACIÓN INDIVIDUAL</h2>
-      <p class="subtitulo-seccion" id="subtituloRanking">A por el primer lugar</p>
-
-      <div id="contenidoRanking">
-        <div class="barra-controles">
-          <div class="grupo-botones" role="group" aria-label="Filtrar jugadores por estado">
-            <button type="button" class="btn-filtro activo" data-filtro="todos">Todos</button>
-            <button type="button" class="btn-filtro" data-filtro="vivos">Vivos</button>
-            <button type="button" class="btn-filtro" data-filtro="muertos">Muertos</button>
-          </div>
-
-          <div class="estado-sync">
-            <span style="display:inline-flex;align-items:center;gap:6px;">
-              <span class="punto-vivo" aria-hidden="true"></span>
-              <span id="textoEstadoSync">Cargando...</span>
-            </span>
-            <button type="button" class="btn-tabla" id="btnActualizarRanking">Actualizar ahora</button>
-          </div>
-        </div>
-
-        <div class="tabla-wrap">
-          <table class="ranking-individual">
-            <thead>
-              <tr>
-                <th>Posicion</th>
-                <th>Jugador</th>
-                <th>Estado</th>
-                <th>Puntos</th>
-              </tr>
-            </thead>
-            <tbody id="cuerpoRanking"></tbody>
-          </table>
-        </div>
-
-        <div id="googleSheetHtmlSlot"></div>
+  <main class="contenedor" id="inicio">
+    <section class="marco-madera" id="cuenta-atras">
+      <h1>EL PUEBLO DESPIERTA EN MARZO</h1>
+      <p class="sub" id="estadoCuenta">Objetivo: 12 de marzo de 2027 · El tablero principal permanece sellado</p>
+      <div class="cuenta-grid" aria-live="polite">
+        <div class="unidad"><strong id="dias">--</strong><span>Días</span></div>
+        <div class="unidad"><strong id="horas">--</strong><span>Horas</span></div>
+        <div class="unidad"><strong id="minutos">--</strong><span>Minutos</span></div>
+        <div class="unidad"><strong id="segundos">--</strong><span>Segundos</span></div>
       </div>
     </section>
 
-    <section class="marco-madera" id="secundarias">
-      <h2 class="titulo-seccion">MISIONES SECUNDARIAS</h2>
-      <p class="subtitulo-seccion" id="subtituloSecundarias">Recompensas variables según hoja</p>
-
-      <div class="barra-controles">
-        <div class="grupo-botones" role="group" aria-label="Filtrar misiones secundarias">
-          <button type="button" class="btn-filtro mision-filtro activo" data-mision="todas">Todas</button>
-          <button type="button" class="btn-filtro mision-filtro" data-mision="en-curso">En curso</button>
-          <button type="button" class="btn-filtro mision-filtro" data-mision="completadas">Completadas</button>
-        </div>
-
-        <div class="estado-sync">
-          <input type="text" class="input-buscar" id="inputBuscarMision" placeholder="Buscar misión o zona..." />
-          <span id="textoEstadoSecundarias">Hoja2</span>
-          <button type="button" class="btn-tabla" id="btnActualizarSecundarias">Recargar</button>
-        </div>
-      </div>
-
-      <div class="grid-misiones" id="gridMisiones"></div>
+    <section class="marco-madera" id="miembros">
+      <h2>MIEMBROS CONVOCADOS</h2>
+      <p class="sub" id="estadoMiembros">Sincronizando desde Hoja 1...</p>
+      <div class="lista-miembros" id="listaMiembros"></div>
     </section>
 
-    <section class="marco-madera" id="reglamento">
-      <h2 class="titulo-seccion">REGLAMENTO</h2>
-      <p class="subtitulo-seccion">Normas básicas de supervivencia y puntuación</p>
+    <section class="marco-madera" id="desvelos">
+      <h2>DESVELOS DEL VIAJE</h2>
+      <p class="sub">Se irán abriendo pistas antes de llegar</p>
+      <div class="grid-2" id="gridDesvelos"></div>
+    </section>
 
-      <div class="grid-reglamento">
+    <section class="marco-madera" id="preparativos">
+      <h2>PREPARATIVOS Y DUDAS</h2>
+      <div class="grid-2">
         <article class="pergamino">
-          <h3>Puntuación</h3>
-          <ul class="lista-reglas">
-            <li><strong>Asesinato:</strong> +200 pts</li>
-            <li><strong>Misión principal:</strong> +100 pts</li>
-            <li><strong>Misiones secundarias:</strong> Ver misiones</li>
-            <li><strong>Muerte:</strong> -100 pts</li>
+          <h3>En la maleta</h3>
+          <ul class="lista-equipaje">
+            <li>Ropa de abrigo para la noche y calzado cómodo.</li>
+            <li>Linterna o móvil cargado para zonas oscuras.</li>
+            <li>Ganas de sospechar de todos (pero sin romper nada).</li>
           </ul>
         </article>
         <article class="pergamino">
-          <h3>Normas de juego</h3>
-          <ul class="lista-reglas">
-            <li>El juego es estrictamente individual.</li>
-            <li>Se permite la colaboración entre jugadores.</li>
-            <li>El objetivo es sobrevivir y acumular puntos.</li>
-            <li>Respetar las normas de seguridad y convivencia.</li>
+          <h3>El sobre de tu cama</h3>
+          <ul class="lista-equipaje">
+            <li>No abras el tablero del juego hasta que se anuncie.</li>
+            <li>Al llegar tendrás tu clave personal para consultar tu ficha.</li>
+            <li>Si tienes dudas de logística, avisa a organización.</li>
           </ul>
         </article>
       </div>
     </section>
+
+    <p class="pie-oculto">
+      Tablero de juego oculto hasta el 12 de marzo ·
+      <button type="button" id="btnAccesoOrganizador">Acceso organizador</button>
+      <span id="enlaceJuegoOculto" style="display:none;"> · <a href="juego.html">Abrir juego.html</a></span>
+    </p>
   </main>
 
   <script>
     (function () {
       "use strict";
 
-      const RANKING_CONFIG = {
-        rankingPublico: true,
-        sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTEEN_tvfJhfeXnvFIcWHuMWXaMxGVLl0-fWqokGLOMgCf6-spJit2HkwZohUuDC_p9K8ByMNo-ncn2/pub?gid=0&single=true&output=csv",
-        secundariasCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTEEN_tvfJhfeXnvFIcWHuMWXaMxGVLl0-fWqokGLOMgCf6-spJit2HkwZohUuDC_p9K8ByMNo-ncn2/pub?gid=699038700&single=true&output=csv"
-      };
+      const FECHA_OBJETIVO = new Date("2027-03-12T18:00:00");
+      const HOJA1_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTEEN_tvfJhfeXnvFIcWHuMWXaMxGVLl0-fWqokGLOMgCf6-spJit2HkwZohUuDC_p9K8ByMNo-ncn2/pub?gid=0&single=true&output=csv";
+      const CLAVE_ORGANIZADOR = "ROCALO2027";
 
-      const DATOS_RESPALDO = [
-        { pos: 1, jugador: "Amaya.", estado: "VIVO", puntos: 0 },
-        { pos: 2, jugador: "Ana", estado: "VIVO", puntos: 0 },
-        { pos: 3, jugador: "Gon", estado: "VIVO", puntos: 0 },
-        { pos: 4, jugador: "Iria", estado: "MUERTO", puntos: 0 },
-        { pos: 5, jugador: "Lucía", estado: "MUERTO", puntos: 0 }
+      // Edita `desbloqueado: true` cuando quieras ir revelando cosas
+      const REVELACIONES = [
+        { fecha: "Diciembre", titulo: "La convocatoria", texto: "El grupo está cerrado y los sobres esperan en la sombra.", desbloqueado: true },
+        { fecha: "Enero", titulo: "La localización", texto: "Pronto se revelará la comarca y el tipo de casa.", desbloqueado: false },
+        { fecha: "Febrero", titulo: "Las facciones", texto: "Se anunciará cómo se repartirán las pistas nocturnas.", desbloqueado: false },
+        { fecha: "12 de marzo", titulo: "Apertura del tablón", texto: "Se habilita el ranking, las secundarias y los perfiles.", desbloqueado: false }
       ];
 
-      const MISIONES_RESPALDO = [
-        { titulo: "Error en la carga", zona: "-", desc: "Recarga la tabla o revisa que la pestaña esté publicada en la web.", pts: "+0 pts", estado: "completada" }
-      ];
+      const MIEMBROS_RESPALDO = ["Amaya", "Ana", "Gon", "Iria", "Lucía", "María", "Marina", "Ro"];
 
-      let filtroEstado = "todos";
-      let filtroMision = "todas";
-      let textoBusquedaMision = "";
-      let jugadoresActuales = DATOS_RESPALDO.slice();
-      let misionesActuales = MISIONES_RESPALDO.slice();
-
-      function parsearCSV(texto) {
-        const filas = [];
-        let fila = [];
-        let celda = "";
-        let enComillas = false;
-
-        for (let i = 0; i < texto.length; i++) {
-          const ch = texto[i];
-          const next = texto[i + 1];
-          if (ch === '"') {
-            if (enComillas && next === '"') {
-              celda += '"';
-              i++;
-            } else {
-              enComillas = !enComillas;
-            }
-          } else if (ch === "," && !enComillas) {
-            fila.push(celda.trim());
-            celda = "";
-          } else if ((ch === "\n" || ch === "\r") && !enComillas) {
-            if (ch === "\r" && next === "\n") i++;
-            fila.push(celda.trim());
-            if (fila.some((c) => c !== "")) filas.push(fila);
-            fila = [];
-            celda = "";
-          } else {
-            celda += ch;
-          }
-        }
-        if (celda.length > 0 || fila.length > 0) {
-          fila.push(celda.trim());
-          if (fila.some((c) => c !== "")) filas.push(fila);
-        }
-        return filas;
-      }
-
-      function normalizarCabecera(texto = "") {
-        return texto
-          .toString()
-          .trim()
-          .toLowerCase()
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "");
-      }
-
-      function normalizarFilasRanking(filas) {
-        if (!Array.isArray(filas) || filas.length < 2) return [];
-        const headers = filas[0].map(normalizarCabecera);
-        const idx = (candidatos, def) => {
-          for (const c of candidatos) {
-            const i = headers.indexOf(c);
-            if (i !== -1) return i;
-          }
-          return def;
-        };
-
-        const iPos = idx(["posicion", "pos", "puesto", "#"], -1);
-        const iJug = idx(["agente", "jugador", "nombre", "persona", "participante"], 0);
-        const iEst = idx(["estado", "vivo", "status"], 1);
-        const iPts = idx(["puntos", "pts", "puntuacion"], 2);
-
-        return filas.slice(1)
-          .map((r, i) => {
-            const jugador = String(r[iJug] || "").trim();
-            if (!jugador) return null;
-            const estRaw = String(r[iEst] || "VIVO").trim().toUpperCase();
-            const muerto = estRaw.includes("MUERT") || estRaw === "DEAD" || estRaw === "0" || estRaw === "FALSE";
-            const ptsNum = Number.parseFloat(String(r[iPts] ?? "0").replace(",", ".").trim());
-            return {
-              pos: iPos !== -1 && r[iPos] ? r[iPos] : i + 1,
-              jugador,
-              estado: muerto ? "MUERTO" : "VIVO",
-              puntos: Number.isFinite(ptsNum) ? ptsNum : 0
-            };
-          })
-          .filter(Boolean);
-      }
-
-      function normalizarFilasSecundarias(filas) {
-        if (!Array.isArray(filas) || filas.length < 2) return [];
-        const headers = filas[0].map(normalizarCabecera);
-        const idx = (candidatos, def) => {
-          for (const c of candidatos) {
-            const i = headers.indexOf(c);
-            if (i !== -1) return i;
-          }
-          return def;
-        };
-
-        const iTit = idx(["mision", "titulo", "nombre", "secundaria"], 0);
-        const iDesc = idx(["descripcion", "desc", "detalle", "encargo"], 1);
-        const iZona = idx(["zona", "lugar", "ambito", "ubicacion"], -1);
-        const iPts = idx(["puntos", "pts", "recompensa", "valor"], 2);
-        const iEst = idx(["estado", "status"], 3);
-
-        return filas.slice(1)
-          .map((r, i) => {
-            const titulo = String(r[iTit] || "").trim();
-            const desc = String(r[iDesc] || "").trim();
-            if (!titulo && !desc) return null;
-            const estRaw = normalizarCabecera(r[iEst] || "en curso");
-            const completada = estRaw.includes("complet") || estRaw.includes("hech") || estRaw.includes("cerrad");
-            const ptsRaw = String(r[iPts] || "").trim();
-            const ptsTexto = ptsRaw ? (/[+-]|\bpts\b/i.test(ptsRaw) ? ptsRaw : `+${ptsRaw} pts`) : "Según hoja";
-            return {
-              titulo: titulo || `Misión ${i + 1}`,
-              zona: iZona !== -1 && r[iZona] ? r[iZona] : "Pueblo",
-              desc: desc || "Sin descripción adicional.",
-              pts: ptsTexto,
-              estado: completada ? "completadas" : "en-curso"
-            };
-          })
-          .filter(Boolean);
-      }
-
-      function renderRanking() {
-        const tbody = document.getElementById("cuerpoRanking");
-        const filtrados = jugadoresActuales
-          .filter((j) => {
-            if (filtroEstado === "vivos") return j.estado === "VIVO";
-            if (filtroEstado === "muertos") return j.estado === "MUERTO";
-            return true;
-          })
-          .sort((a, b) => b.puntos - a.puntos || a.jugador.localeCompare(b.jugador, "es"));
-
-        tbody.innerHTML = filtrados.map((j, index) => {
-          const esVivo = j.estado === "VIVO";
-          return `
-            <tr>
-              <td>${index + 1}</td>
-              <td><strong>${j.jugador}</strong></td>
-              <td><span class="badge-estado ${esVivo ? "badge-vivo" : "badge-muerto"}">${j.estado}</span></td>
-              <td><strong>${j.puntos} pts</strong></td>
-            </tr>
-          `;
-        }).join("");
-      }
-
-      async function cargarRankingCSV() {
-        const estadoEl = document.getElementById("textoEstadoSync");
-        const subEl = document.getElementById("subtituloRanking");
-        const url = RANKING_CONFIG.sheetCsvUrl;
-        const sep = url.includes("?") ? "&" : "?";
-
-        try {
-          const res = await fetch(`${url}${sep}_t=${Date.now()}`, { cache: "no-store" });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const csv = await res.text();
-          if (/^\s*<!doctype html|<html/i.test(csv)) throw new Error("Respuesta HTML");
-          const parsed = normalizarFilasRanking(parsearCSV(csv));
-          if (!parsed.length) throw new Error("CSV vacío");
-          jugadoresActuales = parsed;
-          const hora = new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-          estadoEl.textContent = `Hoja1 · ${hora}`;
-          subEl.textContent = "Clasificación individual por persona";
-        } catch (err) {
-          jugadoresActuales = DATOS_RESPALDO.slice();
-          estadoEl.textContent = `Respaldo (${err.message})`;
-          subEl.textContent = "Clasificación individual por persona · Revisa publicación en la web";
-        }
-        renderRanking();
-      }
-
-      async function cargarSecundariasCSV() {
-        const estadoEl = document.getElementById("textoEstadoSecundarias");
-        const subEl = document.getElementById("subtituloSecundarias");
-        const url = RANKING_CONFIG.secundariasCsvUrl;
-        const sep = url.includes("?") ? "&" : "?";
-
-        try {
-          const res = await fetch(`${url}${sep}_t=${Date.now()}`, { cache: "no-store" });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const csv = await res.text();
-          if (/^\s*<!doctype html|<html/i.test(csv)) throw new Error("Respuesta HTML");
-          const parsed = normalizarFilasSecundarias(parsearCSV(csv));
-          if (!parsed.length) throw new Error("CSV vacío");
-          misionesActuales = parsed;
-          const hora = new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
-          estadoEl.textContent = `Hoja2 · ${hora}`;
-          subEl.textContent = "Actualizadas en directo";
-        } catch (err) {
-          misionesActuales = MISIONES_RESPALDO.slice();
-          estadoEl.textContent = `Error (${err.message})`;
-          subEl.textContent = "Hoja2 (Secundarias) · Revisa publicación en la web";
-        }
-        renderMisiones();
-      }
-
-      function renderMisiones() {
-        const grid = document.getElementById("gridMisiones");
-        const q = normalizarCabecera(textoBusquedaMision);
-
-        const lista = misionesActuales.filter((m) => {
-          if (filtroMision !== "todas" && m.estado !== filtroMision) return false;
-          if (!q) return true;
-          const hay = normalizarCabecera(`${m.titulo} ${m.zona} ${m.desc} ${m.pts}`);
-          return hay.includes(q);
-        });
-
-        if (!lista.length) {
-          grid.innerHTML = `<article class="pergamino"><h3>Sin resultados</h3><p>No hay misiones secundarias que coincidan con el filtro.</p></article>`;
+      function actualizarCuenta() {
+        const diff = FECHA_OBJETIVO.getTime() - Date.now();
+        const estadoEl = document.getElementById("estadoCuenta");
+        if (diff <= 0) {
+          document.getElementById("dias").textContent = "0";
+          document.getElementById("horas").textContent = "00";
+          document.getElementById("minutos").textContent = "00";
+          document.getElementById("segundos").textContent = "00";
+          estadoEl.textContent = "¡Hoy empieza RÓCALO 2027!";
           return;
         }
+        const seg = Math.floor(diff / 1000);
+        document.getElementById("dias").textContent = String(Math.floor(seg / 86400));
+        document.getElementById("horas").textContent = String(Math.floor((seg % 86400) / 3600)).padStart(2, "0");
+        document.getElementById("minutos").textContent = String(Math.floor((seg % 3600) / 60)).padStart(2, "0");
+        document.getElementById("segundos").textContent = String(seg % 60).padStart(2, "0");
+      }
 
-        grid.innerHTML = lista.map((m) => `
+      function renderDesvelos() {
+        const grid = document.getElementById("gridDesvelos");
+        grid.innerHTML = REVELACIONES.map((r) => `
           <article class="pergamino">
-            <h3>${m.titulo}</h3>
-            <p><strong>Zona:</strong> ${m.zona}</p>
-            <p>${m.desc}</p>
-            <span class="mision-pts">${m.pts} · ${m.estado === "completadas" ? "Completada" : "En curso"}</span>
+            <h3>${r.desbloqueado ? r.titulo : "Archivo sellado"}</h3>
+            <p>${r.desbloqueado ? r.texto : "Se desvelará más adelante."}</p>
+            <span class="sello ${r.desbloqueado ? "abierto" : ""}">${r.fecha} · ${r.desbloqueado ? "Revelado" : "Bloqueado"}</span>
           </article>
         `).join("");
       }
 
-      document.getElementById("btnActualizarRanking").addEventListener("click", cargarRankingCSV);
-      document.getElementById("btnActualizarSecundarias").addEventListener("click", cargarSecundariasCSV);
+      function renderMiembros(nombres, etiqueta) {
+        document.getElementById("estadoMiembros").textContent = etiqueta;
+        document.getElementById("listaMiembros").innerHTML = nombres
+          .map((n) => `<div class="miembro">${n}</div>`)
+          .join("");
+      }
 
-      document.getElementById("inputBuscarMision").addEventListener("input", (e) => {
-        textoBusquedaMision = e.target.value;
-        renderMisiones();
+      function parsearAgentesCSV(texto) {
+        const lineas = texto.split(/\r?\n/).filter((l) => l.trim());
+        if (lineas.length < 2) return [];
+        const cabeceras = lineas[0].split(",").map((c) => c.replace(/^"|"$/g, "").trim().toLowerCase());
+        const idx = Math.max(0, cabeceras.findIndex((c) => ["agente", "jugador", "nombre"].includes(c)));
+        return lineas.slice(1)
+          .map((l) => (l.split(",")[idx] || "").replace(/^"|"$/g, "").trim())
+          .filter(Boolean);
+      }
+
+      async function cargarMiembros() {
+        try {
+          const sep = HOJA1_CSV_URL.includes("?") ? "&" : "?";
+          const res = await fetch(`${HOJA1_CSV_URL}${sep}_t=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const csv = await res.text();
+          if (/^\s*<!doctype html|<html/i.test(csv)) throw new Error("HTML");
+          const nombres = parsearAgentesCSV(csv);
+          if (!nombres.length) throw new Error("Vacío");
+          renderMiembros(nombres, `${nombres.length} convocados · Hoja 1`);
+        } catch (_e) {
+          renderMiembros(MIEMBROS_RESPALDO, `${MIEMBROS_RESPALDO.length} convocados · Respaldo local`);
+        }
+      }
+
+      document.getElementById("btnAccesoOrganizador").addEventListener("click", () => {
+        const clave = prompt("Clave de organizador:");
+        if (clave && clave.trim().toUpperCase() === CLAVE_ORGANIZADOR) {
+          document.getElementById("enlaceJuegoOculto").style.display = "inline";
+        }
       });
 
-      document.querySelectorAll("[data-filtro]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          filtroEstado = btn.getAttribute("data-filtro");
-          document.querySelectorAll("[data-filtro]").forEach((b) => b.classList.toggle("activo", b === btn));
-          renderRanking();
-        });
-      });
-
-      document.querySelectorAll(".mision-filtro").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          filtroMision = btn.getAttribute("data-mision");
-          document.querySelectorAll(".mision-filtro").forEach((b) => b.classList.toggle("activo", b === btn));
-          renderMisiones();
-        });
-      });
-
-      renderRanking();
-      renderMisiones();
-      cargarRankingCSV();
-      cargarSecundariasCSV();
-
-      setInterval(() => {
-        cargarRankingCSV();
-        cargarSecundariasCSV();
-      }, 60000);
+      actualizarCuenta();
+      renderDesvelos();
+      cargarMiembros();
+      setInterval(actualizarCuenta, 1000);
     })();
   </script>
 </body>
