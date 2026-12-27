@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RÓCALO 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --madera-oscura: #1c130d;
+      --madera-media: #2b1d14;
+      --madera-borde: #4b3423;
+      --herraje: #7c674c;
+      --pergamino: #ead8b7;
+      --pergamino-claro: #f5ebd4;
+      --pergamino-sombra: #c5ad84;
+      --tinta: #231810;
+      --tinta-suave: #5a4635;
+      --vivo: #2f6b3c;
+      --muerto: #8f2d24;
+      --bronce: #b68945;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Lora", Georgia, serif;
+      color: #f4ead5;
+      background-color: var(--madera-oscura);
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 224, 185, 0.025) 0px,
+          rgba(255, 224, 185, 0.025) 2px,
+          rgba(0, 0, 0, 0.22) 3px,
+          rgba(0, 0, 0, 0.22) 18px
+        ),
+        linear-gradient(180deg, #160f0a 0%, #241810 45%, #140d08 100%);
+    }
+
+    .cabecera {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(180deg, #2d1e14 0%, #1a110b 100%);
+      border-bottom: 3px solid var(--madera-borde);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+    }
+
+    .cabecera-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .marca {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: #f7ecd6;
+    }
+
+    .marca-titulo {
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 900;
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      line-height: 1.05;
+      text-shadow: 0 2px 2px rgba(0, 0, 0, 0.8);
+    }
+
+    .marca-sub {
+      font-size: 11px;
+      color: #cbb58d;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-indice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-indice a {
+      text-decoration: none;
+      color: #ead8b7;
+      font-family: "Cinzel", serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-indice a:hover,
+    .nav-indice a:focus-visible {
+      background: rgba(234, 216, 183, 0.12);
+      border-color: var(--herraje);
+      color: #fff5e1;
+      outline: none;
+    }
+
+    .btn-perfil {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: "Cinzel", serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: #f9efd9;
+      background: linear-gradient(180deg, #4b3523 0%, #2d1f14 100%);
+      border: 1px solid #9b7e58;
+      border-radius: 5px;
+      padding: 7px 13px;
+      box-shadow: inset 0 1px 0 rgba(255, 236, 198, 0.2), 0 3px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn-perfil:hover {
+      background: linear-gradient(180deg, #5c422c 0%, #372619 100%);
+    }
+
+    .perfil-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.15;
+    }
+
+    .perfil-estado-chip {
+      font-family: "Lora", serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #d9c49e;
+    }
+
+    .tablero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 16px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .marco-madera {
+      position: relative;
+      background: linear-gradient(180deg, #352418 0%, #23170f 100%);
+      border: 3px solid var(--madera-borde);
+      border-radius: 6px;
+      padding: 20px;
+      box-shadow: inset 0 0 0 2px #140d08, 0 12px 26px rgba(0, 0, 0, 0.6);
+    }
+
+    .marco-madera::before,
+    .marco-madera::after {
+      content: "";
+      position: absolute;
+      top: 9px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #d6be96, #5e4931 70%, #24190f);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+    }
+    .marco-madera::before { left: 9px; }
+    .marco-madera::after { right: 9px; }
+
+    .titulo-seccion {
+      margin: 0 0 4px;
+      font-family: "Cinzel", serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #f6e8ce;
+      text-align: center;
+    }
+
+    .subtitulo-seccion {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: #cbb58d;
+      text-align: center;
+    }
+
+    .pergamino {
+      position: relative;
+      background: linear-gradient(180deg, var(--pergamino-claro) 0%, var(--pergamino) 60%, var(--pergamino-sombra) 100%);
+      color: var(--tinta);
+      border: 1px solid #967950;
+      border-radius: 3px;
+      padding: 18px 20px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(120, 86, 46, 0.16);
+    }
+
+    .pergamino::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 32%, #e5c68d, #8d3124 72%, #3a120c);
+      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.65);
+    }
+
+    .pergamino h3 {
+      margin: 6px 0 8px;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 17px;
+      color: var(--tinta);
+    }
+
+    .pergamino p {
+      margin: 0 0 8px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #352417;
+    }
+
+    .pergamino p:last-child { margin-bottom: 0; }
+
+    .barra-controles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .grupo-botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-tabla,
+    .btn-filtro {
+      cursor: pointer;
+      font-family: "Lora", serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #f4e7ce;
+      background: #2f2015;
+      border: 1px solid #8a704e;
+      border-radius: 4px;
+      padding: 6px 11px;
+    }
+
+    .btn-tabla:hover,
+    .btn-filtro:hover {
+      background: #442f1f;
+    }
+
+    .btn-filtro.activo {
+      background: var(--pergamino);
+      color: var(--tinta);
+      border-color: var(--pergamino-claro);
+    }
+
+    .estado-sync {
+      font-size: 12px;
+      color: #e4d2b0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .punto-vivo {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #67c97c;
+      display: inline-block;
+    }
+
+    input[type="text"] {
+      font-family: "Lora", serif;
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 4px;
+      border: 1px solid #7d6241;
+      background: #fdf7ea;
+      color: var(--tinta);
+      min-width: 210px;
+    }
+
+    .tabla-wrap {
+      overflow-x: auto;
+      background: var(--pergamino-claro);
+      border: 2px solid #8a6f49;
+      border-radius: 4px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+    }
+
+    table.ranking-individual {
+      width: 100%;
+      border-collapse: collapse;
+      color: var(--tinta);
+      font-size: 14px;
+    }
+
+    table.ranking-individual th,
+    table.ranking-individual td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(110, 82, 46, 0.28);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    table.ranking-individual th {
+      background: #3a2719;
+      color: #f6e8ce;
+      font-family: "Cinzel", serif;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    table.ranking-individual tr:nth-child(even) td {
+      background: rgba(197, 173, 132, 0.25);
+    }
+
+    .badge-estado {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-vivo {
+      background: rgba(47, 107, 60, 0.16);
+      color: var(--vivo);
+      border: 1px solid rgba(47, 107, 60, 0.45);
+    }
+
+    .badge-muerto {
+      background: rgba(143, 45, 36, 0.16);
+      color: var(--muerto);
+      border: 1px solid rgba(143, 45, 36, 0.45);
+    }
+
+    #googleSheetHtmlSlot {
+      margin-top: 14px;
+    }
+
+    #googleSheetHtmlSlot:empty {
+      display: none;
+    }
+
+    .grid-misiones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .mision-pts {
+      display: inline-block;
+      margin-top: 8px;
+      font-family: "Cinzel", serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #5b3b14;
+      background: rgba(182, 137, 69, 0.24);
+      border: 1px solid rgba(122, 86, 38, 0.4);
+      padding: 3px 8px;
+      border-radius: 3px;
+    }
+
+    .grid-reglamento {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .lista-reglas {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      color: #352417;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="cabecera-inner">
+      <a class="marca" href="#inicio">
+        <span class="marca-titulo">RÓCALO 2027</span>
+        <span class="marca-sub">Juego de Fin de Semana · Edición Nocturna</span>
+      </a>
+
+      <nav class="nav-indice" aria-label="Índice principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#puntuacion">Puntuacion</a>
+        <a href="#secundarias">Misiones secundarias</a>
+        <a href="#reglamento">Reglamento</a>
+      </nav>
+
+      <a class="btn-perfil" href="mi-perfil.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" />
+          <circle cx="8.8" cy="10" r="1.2" fill="currentColor" stroke="none" />
+          <circle cx="15.2" cy="10" r="1.2" fill="currentColor" stroke="none" />
+          <path d="M8.3 15.2c1 1.4 2.3 2 3.7 2s2.7-.6 3.7-2" stroke-linecap="round" />
+        </svg>
+        <span class="perfil-meta">
+          <span id="cabeceraPerfilNombre">Perfil</span>
+          <span class="perfil-estado-chip" id="cabeceraPerfilEstado">Mi perfil</span>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <main class="tablero" id="inicio">
+    <section class="marco-madera" id="puntuacion" aria-label="Tabla de puntuación individual">
+      <h2 class="titulo-seccion">PUNTUACIÓN INDIVIDUAL</h2>
+      <p class="subtitulo-seccion" id="subtituloRanking">A por el primer lugar</p>
+
+      <div id="contenidoRanking">
+        <div class="barra-controles">
+          <div class="grupo-botones" role="group" aria-label="Filtrar jugadores por estado">
+            <button type="button" class="btn-filtro activo" data-filtro="todos">Todos</button>
+            <button type="button" class="btn-filtro" data-filtro="vivos">Vivos</button>
+            <button type="button" class="btn-filtro" data-filtro="muertos">Muertos</button>
+          </div>
+
+          <div class="estado-sync">
+            <span class="punto-vivo" aria-hidden="true"></span>
+            <span id="textoEstadoSync">Cargando...</span>
+            <button type="button" class="btn-tabla" id="btnActualizarRanking">Actualizar ahora</button>
+          </div>
+        </div>
+
+        <div class="tabla-wrap">
+          <table class="ranking-individual">
+            <thead>
+              <tr>
+                <th>Posicion</th>
+                <th>Jugador</th>
+                <th>Estado</th>
+                <th>Puntos</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpoRanking"></tbody>
+          </table>
+        </div>
+
+        <div id="googleSheetHtmlSlot"></div>
+      </div>
+    </section>
+
+    <section class="marco-madera" id="secundarias">
+      <h2 class="titulo-seccion">MISIONES SECUNDARIAS</h2>
+      <p class="subtitulo-seccion" id="subtituloSecundarias">Recompensas variables según hoja</p>
+
+      <div class="barra-controles">
+        <div class="grupo-botones" role="group" aria-label="Filtrar misiones secundarias">
+          <button type="button" class="btn-filtro mision-filtro activo" data-mision="todas">Todas</button>
+          <button type="button" class="btn-filtro mision-filtro" data-mision="en-curso">En curso</button>
+          <button type="button" class="btn-filtro mision-filtro" data-mision="completadas">Completadas</button>
+        </div>
+
+        <div class="estado-sync">
+          <input type="text" id="inputBuscarMision" placeholder="Buscar misión o zona..." style="min-width:190px; padding:6px 10px; font-size:12.5px;" />
+          <span id="textoEstadoSecundarias">Hoja2</span>
+          <button type="button" class="btn-tabla" id="btnActualizarSecundarias">Recargar</button>
+        </div>
+      </div>
+
+      <div class="grid-misiones" id="gridMisiones"></div>
+    </section>
+
+    <section class="marco-madera" id="reglamento">
+      <h2 class="titulo-seccion">REGLAMENTO</h2>
+      <p class="subtitulo-seccion">Normas básicas de supervivencia y puntuación</p>
+
+      <div class="grid-reglamento">
+        <article class="pergamino">
+          <h3>Puntuación</h3>
+          <ul class="lista-reglas">
+            <li><strong>Asesinato:</strong> +200 pts</li>
+            <li><strong>Misión principal:</strong> +100 pts</li>
+            <li><strong>Misiones secundarias:</strong> Ver misiones</li>
+            <li><strong>Muerte:</strong> -100 pts</li>
+          </ul>
+        </article>
+        <article class="pergamino">
+          <h3>Normas de juego</h3>
+          <ul class="lista-reglas">
+            <li>El juego es estrictamente individual.</li>
+            <li>Se permite la colaboración entre jugadores.</li>
+            <li>El objetivo es sobrevivir y acumular puntos.</li>
+            <li>Respetar las normas de seguridad y convivencia.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const RANKING_CONFIG = {
+        rankingPublico: true,
+        sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTEEN_tvfJhfeXnvFIcWHuMWXaMxGVLl0-fWqokGLOMgCf6-spJit2HkwZohUuDC_p9K8ByMNo-ncn2/pub?gid=0&single=true&output=csv",
+        secundariasCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTEEN_tvfJhfeXnvFIcWHuMWXaMxGVLl0-fWqokGLOMgCf6-spJit2HkwZohUuDC_p9K8ByMNo-ncn2/pub?gid=699038700&single=true&output=csv"
+      };
+
+      const DATOS_RESPALDO = [
+        { pos: 1, jugador: "Amaya.", estado: "VIVO", puntos: 0 },
+        { pos: 2, jugador: "Ana", estado: "VIVO", puntos: 0 },
+        { pos: 3, jugador: "Gon", estado: "VIVO", puntos: 0 },
+        { pos: 4, jugador: "Iria", estado: "MUERTO", puntos: 0 },
+        { pos: 5, jugador: "Lucía", estado: "MUERTO", puntos: 0 }
+      ];
+
+      const MISIONES_RESPALDO = [
+        { titulo: "Error en la carga", zona: "-", desc: "Recarga la tabla o revisa que la pestaña esté publicada en la web.", pts: "+0 pts", estado: "completada" }
+      ];
+
+      let filtroEstado = "todos";
+      let filtroMision = "todas";
+      let textoBusquedaMision = "";
+      let jugadoresActuales = DATOS_RESPALDO.slice();
+      let misionesActuales = MISIONES_RESPALDO.slice();
+
+      function parsearCSV(texto) {
+        const filas = [];
+        let fila = [];
+        let celda = "";
+        let enComillas = false;
+
+        for (let i = 0; i < texto.length; i++) {
+          const ch = texto[i];
+          const next = texto[i + 1];
+          if (ch === '"') {
+            if (enComillas && next === '"') {
+              celda += '"';
+              i++;
+            } else {
+              enComillas = !enComillas;
+            }
+          } else if (ch === "," && !enComillas) {
+            fila.push(celda.trim());
+            celda = "";
+          } else if ((ch === "\n" || ch === "\r") && !enComillas) {
+            if (ch === "\r" && next === "\n") i++;
+            fila.push(celda.trim());
+            if (fila.some((c) => c !== "")) filas.push(fila);
+            fila = [];
+            celda = "";
+          } else {
+            celda += ch;
+          }
+        }
+        if (celda.length > 0 || fila.length > 0) {
+          fila.push(celda.trim());
+          if (fila.some((c) => c !== "")) filas.push(fila);
+        }
+        return filas;
+      }
+
+      function normalizarCabecera(texto = "") {
+        return texto
+          .toString()
+          .trim()
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+      }
+
+      function normalizarFilasRanking(filas) {
+        if (!Array.isArray(filas) || filas.length < 2) return [];
+        const headers = filas[0].map(normalizarCabecera);
+        const idx = (candidatos, def) => {
+          for (const c of candidatos) {
+            const i = headers.indexOf(c);
+            if (i !== -1) return i;
+          }
+          return def;
+        };
+
+        const iPos = idx(["posicion", "pos", "puesto", "#"], -1);
+        const iJug = idx(["agente", "jugador", "nombre", "persona", "participante"], 0);
+        const iEst = idx(["estado", "vivo", "status"], 1);
+        const iPts = idx(["puntos", "pts", "puntuacion"], 2);
+
+        return filas.slice(1)
+          .map((r, i) => {
+            const jugador = String(r[iJug] || "").trim();
+            if (!jugador) return null;
+            const estRaw = String(r[iEst] || "VIVO").trim().toUpperCase();
+            const muerto = estRaw.includes("MUERT") || estRaw === "DEAD" || estRaw === "0" || estRaw === "FALSE";
+            const ptsNum = Number.parseFloat(String(r[iPts] ?? "0").replace(",", ".").trim());
+            return {
+              pos: iPos !== -1 && r[iPos] ? r[iPos] : i + 1,
+              jugador,
+              estado: muerto ? "MUERTO" : "VIVO",
+              puntos: Number.isFinite(ptsNum) ? ptsNum : 0
+            };
+          })
+          .filter(Boolean);
+      }
+
+      function normalizarFilasSecundarias(filas) {
+        if (!Array.isArray(filas) || filas.length < 2) return [];
+        const headers = filas[0].map(normalizarCabecera);
+        const idx = (candidatos, def) => {
+          for (const c of candidatos) {
+            const i = headers.indexOf(c);
+            if (i !== -1) return i;
+          }
+          return def;
+        };
+
+        const iTit = idx(["mision", "titulo", "nombre", "secundaria"], 0);
+        const iDesc = idx(["descripcion", "desc", "detalle", "encargo"], 1);
+        const iZona = idx(["zona", "lugar", "ambito", "ubicacion"], -1);
+        const iPts = idx(["puntos", "pts", "recompensa", "valor"], 2);
+        const iEst = idx(["estado", "status"], 3);
+
+        return filas.slice(1)
+          .map((r, i) => {
+            const titulo = String(r[iTit] || "").trim();
+            const desc = String(r[iDesc] || "").trim();
+            if (!titulo && !desc) return null;
+            const estRaw = normalizarCabecera(r[iEst] || "en curso");
+            const completada = estRaw.includes("complet") || estRaw.includes("hech") || estRaw.includes("cerrad");
+            const ptsRaw = String(r[iPts] || "").trim();
+            const ptsTexto = ptsRaw ? (/[+-]|\bpts\b/i.test(ptsRaw) ? ptsRaw : `+${ptsRaw} pts`) : "Según hoja";
+            return {
+              titulo: titulo || `Misión ${i + 1}`,
+              zona: iZona !== -1 && r[iZona] ? r[iZona] : "Pueblo",
+              desc: desc || "Sin descripción adicional.",
+              pts: ptsTexto,
+              estado: completada ? "completadas" : "en-curso"
+            };
+          })
+          .filter(Boolean);
+      }
+
+      function renderRanking() {
+        const tbody = document.getElementById("cuerpoRanking");
+        const filtrados = jugadoresActuales
+          .filter((j) => {
+            if (filtroEstado === "vivos") return j.estado === "VIVO";
+            if (filtroEstado === "muertos") return j.estado === "MUERTO";
+            return true;
+          })
+          .sort((a, b) => b.puntos - a.puntos || a.jugador.localeCompare(b.jugador, "es"));
+
+        tbody.innerHTML = filtrados.map((j, index) => {
+          const esVivo = j.estado === "VIVO";
+          return `
+            <tr>
+              <td>${index + 1}</td>
+              <td><strong>${j.jugador}</strong></td>
+              <td><span class="badge-estado ${esVivo ? "badge-vivo" : "badge-muerto"}">${j.estado}</span></td>
+              <td><strong>${j.puntos} pts</strong></td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      async function cargarRankingCSV() {
+        const estadoEl = document.getElementById("textoEstadoSync");
+        const subEl = document.getElementById("subtituloRanking");
+        const url = RANKING_CONFIG.sheetCsvUrl;
+        const sep = url.includes("?") ? "&" : "?";
+
+        try {
+          const res = await fetch(`${url}${sep}_t=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const csv = await res.text();
+          if (/^\s*<!doctype html|<html/i.test(csv)) throw new Error("Respuesta HTML");
+          const parsed = normalizarFilasRanking(parsearCSV(csv));
+          if (!parsed.length) throw new Error("CSV vacío");
+          jugadoresActuales = parsed;
+          const hora = new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+          estadoEl.textContent = `Hoja1 · ${hora}`;
+          subEl.textContent = "Clasificación individual por persona";
+        } catch (err) {
+          jugadoresActuales = DATOS_RESPALDO.slice();
+          estadoEl.textContent = `Respaldo (${err.message})`;
+          subEl.textContent = "Clasificación individual por persona · Revisa publicación en la web";
+        }
+        renderRanking();
+      }
+
+      async function cargarSecundariasCSV() {
+        const estadoEl = document.getElementById("textoEstadoSecundarias");
+        const subEl = document.getElementById("subtituloSecundarias");
+        const url = RANKING_CONFIG.secundariasCsvUrl;
+        const sep = url.includes("?") ? "&" : "?";
+
+        try {
+          const res = await fetch(`${url}${sep}_t=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const csv = await res.text();
+          if (/^\s*<!doctype html|<html/i.test(csv)) throw new Error("Respuesta HTML");
+          const parsed = normalizarFilasSecundarias(parsearCSV(csv));
+          if (!parsed.length) throw new Error("CSV vacío");
+          misionesActuales = parsed;
+          const hora = new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+          estadoEl.textContent = `Hoja2 · ${hora}`;
+          subEl.textContent = "Actualizadas en directo";
+        } catch (err) {
+          misionesActuales = MISIONES_RESPALDO.slice();
+          estadoEl.textContent = `Error (${err.message})`;
+          subEl.textContent = "Hoja2 (Secundarias) · Revisa publicación en la web";
+        }
+        renderMisiones();
+      }
+
+      function renderMisiones() {
+        const grid = document.getElementById("gridMisiones");
+        const q = normalizarCabecera(textoBusquedaMision);
+
+        const lista = misionesActuales.filter((m) => {
+          if (filtroMision !== "todas" && m.estado !== filtroMision) return false;
+          if (!q) return true;
+          const hay = normalizarCabecera(`${m.titulo} ${m.zona} ${m.desc} ${m.pts}`);
+          return hay.includes(q);
+        });
+
+        if (!lista.length) {
+          grid.innerHTML = `<article class="pergamino"><h3>Sin resultados</h3><p>No hay misiones secundarias que coincidan con el filtro.</p></article>`;
+          return;
+        }
+
+        grid.innerHTML = lista.map((m) => `
+          <article class="pergamino">
+            <h3>${m.titulo}</h3>
+            <p><strong>Zona:</strong> ${m.zona}</p>
+            <p>${m.desc}</p>
+            <span class="mision-pts">${m.pts} · ${m.estado === "completadas" ? "Completada" : "En curso"}</span>
+          </article>
+        `).join("");
+      }
+
+      document.getElementById("btnActualizarRanking").addEventListener("click", cargarRankingCSV);
+      document.getElementById("btnActualizarSecundarias").addEventListener("click", cargarSecundariasCSV);
+
+      document.getElementById("inputBuscarMision").addEventListener("input", (e) => {
+        textoBusquedaMision = e.target.value;
+        renderMisiones();
+      });
+
+      document.querySelectorAll("[data-filtro]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filtroEstado = btn.getAttribute("data-filtro");
+          document.querySelectorAll("[data-filtro]").forEach((b) => b.classList.toggle("activo", b === btn));
+          renderRanking();
+        });
+      });
+
+      document.querySelectorAll(".mision-filtro").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filtroMision = btn.getAttribute("data-mision");
+          document.querySelectorAll(".mision-filtro").forEach((b) => b.classList.toggle("activo", b === btn));
+          renderMisiones();
+        });
+      });
+
+      renderRanking();
+      renderMisiones();
+      cargarRankingCSV();
+      cargarSecundariasCSV();
+
+      setInterval(() => {
+        cargarRankingCSV();
+        cargarSecundariasCSV();
+      }, 60000);
+    })();
+  </script>
+</body>
+</html>
