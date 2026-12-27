@@ -117,6 +117,7 @@
       align-items: center;
       gap: 9px;
       cursor: pointer;
+      text-decoration: none;
       font-family: "Cinzel", serif;
       font-weight: 700;
       font-size: 13px;
@@ -146,9 +147,6 @@
       letter-spacing: 0.04em;
       color: #d9c49e;
     }
-
-    .perfil-estado-chip.vivo { color: #8fe09f; }
-    .perfil-estado-chip.muerto { color: #f29b91; }
 
     .tablero {
       max-width: 1180px;
@@ -294,15 +292,6 @@
       display: inline-block;
     }
 
-    .form-inline {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    input[type="password"],
     input[type="text"] {
       font-family: "Lora", serif;
       font-size: 14px;
@@ -312,14 +301,6 @@
       background: #fdf7ea;
       color: var(--tinta);
       min-width: 210px;
-    }
-
-    .msg-error {
-      margin-top: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muerto);
-      min-height: 18px;
     }
 
     .tabla-wrap {
@@ -418,53 +399,6 @@
       font-size: 14px;
       line-height: 1.55;
     }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(7, 4, 2, 0.82);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.abierto { display: flex; }
-
-    .modal-caja {
-      width: 100%;
-      max-width: 560px;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-
-    .modal-cabecera {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 4px;
-      margin-bottom: 10px;
-    }
-
-    .perfil-ficha {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px dashed rgba(90, 65, 36, 0.45);
-    }
-
-    .perfil-ficha ul {
-      margin: 6px 0 0;
-      padding-left: 18px;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .aviso-anulado {
-      color: var(--muerto);
-      font-weight: 700;
-    }
   </style>
 </head>
 <body>
@@ -482,7 +416,7 @@
         <a href="#reglamento">Reglamento</a>
       </nav>
 
-      <button type="button" class="btn-perfil" id="btnAbrirPerfil" aria-haspopup="dialog" aria-controls="modalPerfil">
+      <a class="btn-perfil" href="mi-perfil.html">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="12" cy="12" r="9.5" />
           <circle cx="8.8" cy="10" r="1.2" fill="currentColor" stroke="none" />
@@ -491,9 +425,9 @@
         </svg>
         <span class="perfil-meta">
           <span id="cabeceraPerfilNombre">Perfil</span>
-          <span class="perfil-estado-chip" id="cabeceraPerfilEstado">Sin sesión</span>
+          <span class="perfil-estado-chip" id="cabeceraPerfilEstado">Mi perfil</span>
         </span>
-      </button>
+      </a>
     </div>
   </header>
 
@@ -583,32 +517,6 @@
     </section>
   </main>
 
-  <div class="modal-backdrop" id="modalPerfil" role="dialog" aria-modal="true" aria-labelledby="tituloModalPerfil">
-    <div class="pergamino modal-caja">
-      <div class="modal-cabecera">
-        <h3 id="tituloModalPerfil" style="margin:0;">Acceso a tu perfil</h3>
-        <button type="button" class="btn-tabla" id="btnCerrarPerfil" style="background:#3a2719;">Cerrar</button>
-      </div>
-      <p>Prueba una contraseña de ejemplo (<strong>DIEGO123</strong>, <strong>ELENA456</strong>, <strong>CARLOS789</strong>) para previsualizar tu ficha, o abre el archivo independiente.</p>
-
-      <form class="form-inline" id="formLoginPerfil" style="justify-content:flex-start;">
-        <input type="text" id="inputClavePerfil" placeholder="Contraseña del sobre" autocomplete="off" required />
-        <button type="submit" class="btn-tabla" style="background:#3a2719;">Entrar</button>
-        <a class="btn-tabla" href="mi-perfil.html" style="background:#5c3d22; text-decoration:none; display:inline-flex; align-items:center;">Abrir mi-perfil.html</a>
-      </form>
-      <div class="msg-error" id="errorClavePerfil" role="alert"></div>
-
-      <div class="perfil-ficha" id="fichaPerfilPreview" style="display:none;">
-        <p><strong>Jugador:</strong> <span id="prevNombre"></span></p>
-        <p><strong>Estado:</strong> <span id="prevEstado"></span> · <strong>Puntos:</strong> <span id="prevPuntos"></span></p>
-        <p><strong>Rol:</strong> <span id="prevRol"></span></p>
-        <p><strong>A quién matas:</strong> <span id="prevObjetivo"></span></p>
-        <p><strong>Misiones principales:</strong></p>
-        <ul id="prevMisiones"></ul>
-      </div>
-    </div>
-  </div>
-
   <script>
     (function () {
       "use strict";
@@ -626,36 +534,6 @@
         { pos: 4, jugador: "Carlos M.", estado: "MUERTO", puntos: 500 },
         { pos: 5, jugador: "Lucía P.", estado: "MUERTO", puntos: 200 }
       ];
-
-      const PERFILES_DEMO = {
-        DIEGO123: {
-          nombre: "Diego T.",
-          equipo: "Equipo A",
-          vivo: true,
-          puntos: 800,
-          rol: "El Confidente",
-          objetivo: "Carlos M. (El Molinero)",
-          misiones: ["Recuperar el saco en el Pozo Viejo (+100 pts)", "Dejar el sobre lacrado antes del anochecer (+100 pts)"]
-        },
-        ELENA456: {
-          nombre: "Elena R.",
-          equipo: "Equipo A",
-          vivo: true,
-          puntos: 1100,
-          rol: "El Alguacil",
-          objetivo: "Javier S. (El Campanero)",
-          misiones: ["Interrogar al tabernero (+100 pts)", "Proteger el libro parroquial (+100 pts)"]
-        },
-        CARLOS789: {
-          nombre: "Carlos M.",
-          equipo: "Equipo B",
-          vivo: false,
-          puntos: 500,
-          rol: "El Molinero",
-          objetivo: "Lucía P. (La Botánica)",
-          misiones: ["Entregar la harina marcada (+100 pts)"]
-        }
-      };
 
       const MISIONES_RESPALDO = [
         { titulo: "Error en la carga", zona: "-", desc: "Recarga la tabla o revisa que la pestaña esté publicada en la web.", pts: "+0 pts", estado: "completada" }
@@ -903,44 +781,6 @@
           document.querySelectorAll(".mision-filtro").forEach((b) => b.classList.toggle("activo", b === btn));
           renderMisiones();
         });
-      });
-
-      const modalPerfil = document.getElementById("modalPerfil");
-      document.getElementById("btnAbrirPerfil").addEventListener("click", () => modalPerfil.classList.add("abierto"));
-      document.getElementById("btnCerrarPerfil").addEventListener("click", () => modalPerfil.classList.remove("abierto"));
-      modalPerfil.addEventListener("click", (e) => {
-        if (e.target === modalPerfil) modalPerfil.classList.remove("abierto");
-      });
-
-      document.getElementById("formLoginPerfil").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const clave = document.getElementById("inputClavePerfil").value.trim().toUpperCase();
-        const errEl = document.getElementById("errorClavePerfil");
-        const perfil = PERFILES_DEMO[clave];
-
-        if (!perfil) {
-          errEl.textContent = "Clave no encontrada. Prueba DIEGO123, ELENA456 o CARLOS789.";
-          return;
-        }
-
-        errEl.textContent = "";
-        document.getElementById("cabeceraPerfilNombre").textContent = perfil.nombre;
-        const chip = document.getElementById("cabeceraPerfilEstado");
-        chip.textContent = `${perfil.vivo ? "VIVO" : "MUERTO"} · ${perfil.puntos} pts`;
-        chip.className = `perfil-estado-chip ${perfil.vivo ? "vivo" : "muerto"}`;
-
-        document.getElementById("prevNombre").textContent = `${perfil.nombre} (${perfil.equipo})`;
-        document.getElementById("prevEstado").textContent = perfil.vivo ? "VIVO" : "MUERTO";
-        document.getElementById("prevPuntos").textContent = `${perfil.puntos} pts`;
-        document.getElementById("prevRol").textContent = perfil.rol;
-
-        const objEl = document.getElementById("prevObjetivo");
-        objEl.innerHTML = perfil.vivo
-          ? perfil.objetivo
-          : '<span class="aviso-anulado">Anulado (muerto no matas a nadie)</span>';
-
-        document.getElementById("prevMisiones").innerHTML = perfil.misiones.map((m) => `<li>${m}</li>`).join("");
-        document.getElementById("fichaPerfilPreview").style.display = "block";
       });
 
       renderRanking();
