@@ -586,74 +586,61 @@
       }
 
       async function cargarPerfil(clave) {
-        const respaldo = PERFILES_RESPALDO[clave];
-        if (!respaldo) return false;
+  const respaldo = PERFILES_RESPALDO[clave] || null;
+  let hoja1Filas = null;
+  let hoja3Filas = null;
+  let fuentesOk = [];
 
-        claveActiva = clave;
-        let hoja1Filas = null;
-        let hoja3Filas = null;
-        let fuentesOk = [];
+  try {
+    hoja1Filas = await fetchCSV(PERFIL_CONFIG.hoja1CsvUrl);
+    if (hoja1Filas) fuentesOk.push("Hoja1");
+  } catch (_e) {}
 
-        try {
-          hoja1Filas = await fetchCSV(PERFIL_CONFIG.hoja1CsvUrl);
-          if (hoja1Filas) fuentesOk.push("Hoja1");
-        } catch (_e) {}
+  try {
+    hoja3Filas = await fetchCSV(PERFIL_CONFIG.hoja3CsvUrl);
+    if (hoja3Filas) fuentesOk.push("Hoja3");
+  } catch (_e) {}
 
-        try {
-          hoja3Filas = await fetchCSV(PERFIL_CONFIG.hoja3CsvUrl);
-          if (hoja3Filas) fuentesOk.push("Hoja3");
-        } catch (_e) {}
+  const ficha3 = buscarFichaEnHoja3(hoja3Filas, clave, respaldo ? respaldo.agente : "");
+  if (!ficha3 && !respaldo) return false;
 
-        const ficha3 = buscarFichaEnHoja3(hoja3Filas, clave, respaldo.agente);
-        const nombreAgente = (ficha3 && ficha3.agente) || respaldo.agente;
-        const estado1 = buscarEstadoEnHoja1(hoja1Filas, nombreAgente);
+  claveActiva = clave;
+  const nombreAgente = (ficha3 && ficha3.agente) || respaldo.agente;
+  const estado1 = buscarEstadoEnHoja1(hoja1Filas, nombreAgente);
 
-        const datos = {
-          agente: (estado1 && estado1.agente) || nombreAgente,
-          vivo: estado1 ? estado1.vivo : respaldo.vivo,
-          puntos: estado1 ? estado1.puntos : respaldo.puntos,
-          rol: (ficha3 && ficha3.rol) || respaldo.rol,
-          rolDesc: (ficha3 && ficha3.rolDesc) || respaldo.rolDesc,
-          objetivo: (ficha3 && ficha3.objetivo) || respaldo.objetivo,
-          misiones: (ficha3 && ficha3.misiones.length) ? ficha3.misiones : respaldo.misiones
-        };
+  const datos = {
+    agente: (estado1 && estado1.agente) || nombreAgente,
+    vivo: estado1 ? estado1.vivo : (respaldo ? respaldo.vivo : true),
+    puntos: estado1 ? estado1.puntos : (respaldo ? respaldo.puntos : 0),
+    rol: (ficha3 && ficha3.rol) || (respaldo ? respaldo.rol : ""),
+    rolDesc: (ficha3 && ficha3.rolDesc) || (respaldo ? respaldo.rolDesc : ""),
+    objetivo: (ficha3 && ficha3.objetivo) || (respaldo ? respaldo.objetivo : ""),
+    misiones: (ficha3 && ficha3.misiones.length) ? ficha3.misiones : (respaldo ? respaldo.misiones : [])
+  };
 
-        const hora = new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
-        const etiqueta = fuentesOk.length ? `${fuentesOk.join(" + ")} · ${hora}` : `Respaldo local · ${hora}`;
-        pintarFicha(datos, etiqueta);
-        return true;
-      }
+  const hora = new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+  const etiqueta = fuentesOk.length ? `${fuentesOk.join(" + ")} · ${hora}` : `Respaldo local · ${hora}`;
+  pintarFicha(datos, etiqueta);
+  return true;
+}
 
-      document.getElementById("formLogin").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const clave = document.getElementById("inputClave").value.trim().toUpperCase();
-        if (!PERFILES_RESPALDO[clave]) {
-          errorClave.textContent = "Contraseña no válida. Revisa el sobre de tu cama.";
-          return;
-        }
-        errorClave.textContent = "";
-        try { sessionStorage.setItem(STORAGE_KEY, clave); } catch (_e) {}
-        await cargarPerfil(clave);
-      });
+document.getElementById("formLogin").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const clave = document.getElementById("inputClave").value.trim().toUpperCase();
+  errorClave.textContent = "Comprobando...";
+  const ok = await cargarPerfil(clave);
+  if (!ok) {
+    errorClave.textContent = "Contraseña no válida. Revisa el sobre de tu cama o la Hoja 3.";
+    return;
+  }
+  errorClave.textContent = "";
+  try { sessionStorage.setItem(STORAGE_KEY, clave); } catch (_e) {}
+});
 
-      document.getElementById("btnActualizar").addEventListener("click", () => {
-        if (claveActiva) cargarPerfil(claveActiva);
-      });
-
-      document.getElementById("btnSalir").addEventListener("click", () => {
-        claveActiva = null;
-        try { sessionStorage.removeItem(STORAGE_KEY); } catch (_e) {}
-        document.getElementById("inputClave").value = "";
-        vistaPerfil.style.display = "none";
-        vistaLogin.style.display = "block";
-      });
-
-      try {
-        const guardada = sessionStorage.getItem(STORAGE_KEY);
-        if (guardada && PERFILES_RESPALDO[guardada]) {
-          cargarPerfil(guardada);
-        }
-      } catch (_e) {}
+try {
+  const guardada = sessionStorage.getItem(STORAGE_KEY);
+  if (guardada) cargarPerfil(guardada);
+} catch (_e) {}
     })();
   </script>
 </body>
