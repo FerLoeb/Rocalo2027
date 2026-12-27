@@ -434,6 +434,42 @@
 
       const STORAGE_KEY = "pueblo_perfil_clave";
       let claveActiva = null;
+const btnActualizar = document.getElementById("btnActualizar");
+const btnSalir = document.getElementById("btnSalir");
+const inputClave = document.getElementById("inputClave");
+
+btnActualizar.addEventListener("click", async () => {
+  if (!claveActiva) return;
+  const textoOriginal = btnActualizar.textContent;
+  btnActualizar.disabled = true;
+  btnActualizar.textContent = "Actualizando...";
+  try {
+    await cargarPerfil(claveActiva);
+  } finally {
+    btnActualizar.disabled = false;
+    btnActualizar.textContent = textoOriginal;
+  }
+});
+
+btnSalir.addEventListener("click", () => {
+  claveActiva = null;
+  try { sessionStorage.removeItem(STORAGE_KEY); } catch (_e) {}
+  errorClave.textContent = "";
+  estadoSync.textContent = "Hoja1 + Hoja3";
+  inputClave.value = "";
+  vistaPerfil.style.display = "none";
+  vistaLogin.style.display = "block";
+  inputClave.focus();
+});
+
+(async () => {
+  try {
+    const guardada = sessionStorage.getItem(STORAGE_KEY);
+    if (guardada) {
+      await cargarPerfil(guardada.trim().toUpperCase());
+    }
+  } catch (_e) {}
+})();
 
       const vistaLogin = document.getElementById("vistaLogin");
       const vistaPerfil = document.getElementById("vistaPerfil");
