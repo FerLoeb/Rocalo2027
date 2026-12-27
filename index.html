@@ -483,7 +483,7 @@
         <div class="estado-sync">
           <input type="text" id="inputBuscarMision" placeholder="Buscar misión o zona..." style="min-width:190px; padding:6px 10px; font-size:12.5px;" />
           <span id="textoEstadoSecundarias">Hoja2</span>
-          <button type="button" class="btn-tabla" id="btnActualizarSecundarias">Recargar Hoja2</button>
+          <button type="button" class="btn-tabla" id="btnActualizarSecundarias">Recargar</button>
         </div>
       </div>
 
@@ -699,11 +699,11 @@
           jugadoresActuales = parsed;
           const hora = new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
           estadoEl.textContent = `Hoja1 · ${hora}`;
-          subEl.textContent = "Hoja1 (Tabla) · Clasificación individual por persona";
+          subEl.textContent = "Clasificación individual por persona";
         } catch (err) {
           jugadoresActuales = DATOS_RESPALDO.slice();
           estadoEl.textContent = `Respaldo (${err.message})`;
-          subEl.textContent = "Hoja1 (Tabla) · Revisa publicación en la web";
+          subEl.textContent = "Clasificación individual por persona · Revisa publicación en la web";
         }
         renderRanking();
       }
@@ -724,7 +724,7 @@
           misionesActuales = parsed;
           const hora = new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
           estadoEl.textContent = `Hoja2 · ${hora}`;
-          subEl.textContent = "Hoja2 (Secundarias) · Actualizadas en vivo";
+          subEl.textContent = "Actualizadas en directo";
         } catch (err) {
           misionesActuales = MISIONES_RESPALDO.slice();
           estadoEl.textContent = `Error (${err.message})`;
