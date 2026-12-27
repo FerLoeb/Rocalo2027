@@ -311,7 +311,7 @@
 
     <section class="marco-madera" id="miembros">
       <h2>MIEMBROS CONVOCADOS</h2>
-      <p class="sub" id="estadoMiembros">Sincronizando desde Hoja 1...</p>
+      <p class="sub" id="estadoMiembros">Sincronizando...</p>
       <div class="lista-miembros" id="listaMiembros"></div>
     </section>
 
@@ -423,7 +423,7 @@
           if (/^\s*<!doctype html|<html/i.test(csv)) throw new Error("HTML");
           const nombres = parsearAgentesCSV(csv);
           if (!nombres.length) throw new Error("Vacío");
-          renderMiembros(nombres, `${nombres.length} convocados · Hoja 1`);
+          renderMiembros(nombres, `${nombres.length} convocados`);
         } catch (_e) {
           renderMiembros(MIEMBROS_RESPALDO, `${MIEMBROS_RESPALDO.length} convocados · Respaldo local`);
         }
