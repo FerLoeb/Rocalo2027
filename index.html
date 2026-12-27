@@ -981,6 +981,11 @@ function mapearHoja1(filasCsv) {
           estadoEl.textContent = `Respaldo local · ${hora}`;
           subEl.textContent = "Hoja1 (Tabla) · Datos locales (sin acceso CSV)";
         }
+        } catch (err) {
+  misionesActuales = MISIONES_RESPALDO.slice();
+  estadoEl.textContent = `Error CSV (${err.message})`;
+  subEl.textContent = "Hoja2 (Secundarias) · Revisa publicación en la web";
+}
         renderRanking();
       }
 
