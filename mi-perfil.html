@@ -1,3 +1,6 @@
+Aquí tienes `mi-perfil.html` ya corregido y limpio para copiar y pegar, con tu `gid=502586581` de Hoja 3, sin listeners duplicados, con `btnActualizar` leyendo siempre la clave activa (o `sessionStorage`) y con el `submit` deshabilitado mientras comprueba.
+
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -386,14 +389,11 @@
     (function () {
       "use strict";
 
-      // Configura aquí las URLs CSV de Hoja1 (estado y puntos) y Hoja3 (rol, objetivo y misiones)
       const PERFIL_CONFIG = {
         hoja1CsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTEEN_tvfJhfeXnvFIcWHuMWXaMxGVLl0-fWqokGLOMgCf6-spJit2HkwZohUuDC_p9K8ByMNo-ncn2/pub?gid=0&single=true&output=csv",
-        // Sustituye el gid por el de tu Hoja3 publicada en CSV
         hoja3CsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTEEN_tvfJhfeXnvFIcWHuMWXaMxGVLl0-fWqokGLOMgCf6-spJit2HkwZohUuDC_p9K8ByMNo-ncn2/pub?gid=502586581&single=true&output=csv"
       };
 
-      // Respaldo local (también sirve para mapear contraseña -> agente si no pones columna Clave en Hoja3)
       const PERFILES_RESPALDO = {
         DIEGO123: {
           agente: "Diego T.",
@@ -434,43 +434,11 @@
 
       const STORAGE_KEY = "pueblo_perfil_clave";
       let claveActiva = null;
-const btnActualizar = document.getElementById("btnActualizar");
-const btnSalir = document.getElementById("btnSalir");
-const inputClave = document.getElementById("inputClave");
 
-btnActualizar.addEventListener("click", async () => {
-  if (!claveActiva) return;
-  const textoOriginal = btnActualizar.textContent;
-  btnActualizar.disabled = true;
-  btnActualizar.textContent = "Actualizando...";
-  try {
-    await cargarPerfil(claveActiva);
-  } finally {
-    btnActualizar.disabled = false;
-    btnActualizar.textContent = textoOriginal;
-  }
-});
-
-btnSalir.addEventListener("click", () => {
-  claveActiva = null;
-  try { sessionStorage.removeItem(STORAGE_KEY); } catch (_e) {}
-  errorClave.textContent = "";
-  estadoSync.textContent = "Hoja1 + Hoja3";
-  inputClave.value = "";
-  vistaPerfil.style.display = "none";
-  vistaLogin.style.display = "block";
-  inputClave.focus();
-});
-
-(async () => {
-  try {
-    const guardada = sessionStorage.getItem(STORAGE_KEY);
-    if (guardada) {
-      await cargarPerfil(guardada.trim().toUpperCase());
-    }
-  } catch (_e) {}
-})();
-
+      const formLogin = document.getElementById("formLogin");
+      const inputClave = document.getElementById("inputClave");
+      const btnActualizar = document.getElementById("btnActualizar");
+      const btnSalir = document.getElementById("btnSalir");
       const vistaLogin = document.getElementById("vistaLogin");
       const vistaPerfil = document.getElementById("vistaPerfil");
       const errorClave = document.getElementById("errorClave");
@@ -531,7 +499,6 @@ btnSalir.addEventListener("click", () => {
         return parsearCSV(csv);
       }
 
-      // Hoja1: Agente | ESTADO | Puntos
       function buscarEstadoEnHoja1(filas, nombreAgente) {
         if (!Array.isArray(filas) || filas.length < 2) return null;
         const headers = filas[0].map(normalizar);
@@ -557,7 +524,6 @@ btnSalir.addEventListener("click", () => {
         return null;
       }
 
-      // Hoja3: Clave (opcional) | Agente | Rol | Descripcion | Objetivo | Misiones (separadas por | o ;)
       function buscarFichaEnHoja3(filas, clave, agenteRespaldo) {
         if (!Array.isArray(filas) || filas.length < 2) return null;
         const headers = filas[0].map(normalizar);
@@ -622,62 +588,111 @@ btnSalir.addEventListener("click", () => {
       }
 
       async function cargarPerfil(clave) {
-  const respaldo = PERFILES_RESPALDO[clave] || null;
-  let hoja1Filas = null;
-  let hoja3Filas = null;
-  let fuentesOk = [];
+        const claveLimpiada = String(clave || "").trim().toUpperCase();
+        if (!claveLimpiada) return false;
 
-  try {
-    hoja1Filas = await fetchCSV(PERFIL_CONFIG.hoja1CsvUrl);
-    if (hoja1Filas) fuentesOk.push("Hoja1");
-  } catch (_e) {}
+        const respaldo = PERFILES_RESPALDO[claveLimpiada] || null;
+        let hoja1Filas = null;
+        let hoja3Filas = null;
+        const fuentesOk = [];
 
-  try {
-    hoja3Filas = await fetchCSV(PERFIL_CONFIG.hoja3CsvUrl);
-    if (hoja3Filas) fuentesOk.push("Hoja3");
-  } catch (_e) {}
+        try {
+          hoja1Filas = await fetchCSV(PERFIL_CONFIG.hoja1CsvUrl);
+          if (hoja1Filas) fuentesOk.push("Hoja1");
+        } catch (_e) {}
 
-  const ficha3 = buscarFichaEnHoja3(hoja3Filas, clave, respaldo ? respaldo.agente : "");
-  if (!ficha3 && !respaldo) return false;
+        try {
+          hoja3Filas = await fetchCSV(PERFIL_CONFIG.hoja3CsvUrl);
+          if (hoja3Filas) fuentesOk.push("Hoja3");
+        } catch (_e) {}
 
-  claveActiva = clave;
-  const nombreAgente = (ficha3 && ficha3.agente) || respaldo.agente;
-  const estado1 = buscarEstadoEnHoja1(hoja1Filas, nombreAgente);
+        const ficha3 = buscarFichaEnHoja3(hoja3Filas, claveLimpiada, respaldo ? respaldo.agente : "");
+        if (!ficha3 && !respaldo) return false;
 
-  const datos = {
-    agente: (estado1 && estado1.agente) || nombreAgente,
-    vivo: estado1 ? estado1.vivo : (respaldo ? respaldo.vivo : true),
-    puntos: estado1 ? estado1.puntos : (respaldo ? respaldo.puntos : 0),
-    rol: (ficha3 && ficha3.rol) || (respaldo ? respaldo.rol : ""),
-    rolDesc: (ficha3 && ficha3.rolDesc) || (respaldo ? respaldo.rolDesc : ""),
-    objetivo: (ficha3 && ficha3.objetivo) || (respaldo ? respaldo.objetivo : ""),
-    misiones: (ficha3 && ficha3.misiones.length) ? ficha3.misiones : (respaldo ? respaldo.misiones : [])
-  };
+        claveActiva = claveLimpiada;
+        const nombreAgente = (ficha3 && ficha3.agente) || respaldo.agente;
+        const estado1 = buscarEstadoEnHoja1(hoja1Filas, nombreAgente);
 
-  const hora = new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
-  const etiqueta = fuentesOk.length ? `${fuentesOk.join(" + ")} · ${hora}` : `Respaldo local · ${hora}`;
-  pintarFicha(datos, etiqueta);
-  return true;
-}
+        const datos = {
+          agente: (estado1 && estado1.agente) || nombreAgente,
+          vivo: estado1 ? estado1.vivo : (respaldo ? respaldo.vivo : true),
+          puntos: estado1 ? estado1.puntos : (respaldo ? respaldo.puntos : 0),
+          rol: (ficha3 && ficha3.rol) || (respaldo ? respaldo.rol : ""),
+          rolDesc: (ficha3 && ficha3.rolDesc) || (respaldo ? respaldo.rolDesc : ""),
+          objetivo: (ficha3 && ficha3.objetivo) || (respaldo ? respaldo.objetivo : ""),
+          misiones: (ficha3 && ficha3.misiones.length) ? ficha3.misiones : (respaldo ? respaldo.misiones : [])
+        };
 
-document.getElementById("formLogin").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const clave = document.getElementById("inputClave").value.trim().toUpperCase();
-  errorClave.textContent = "Comprobando...";
-  const ok = await cargarPerfil(clave);
-  if (!ok) {
-    errorClave.textContent = "Contraseña no válida. Revisa el sobre de tu cama o la Hoja 3.";
-    return;
-  }
-  errorClave.textContent = "";
-  try { sessionStorage.setItem(STORAGE_KEY, clave); } catch (_e) {}
-});
+        const hora = new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+        const etiqueta = fuentesOk.length ? `${fuentesOk.join(" + ")} · ${hora}` : `Respaldo local · ${hora}`;
+        pintarFicha(datos, etiqueta);
+        return true;
+      }
 
-try {
-  const guardada = sessionStorage.getItem(STORAGE_KEY);
-  if (guardada) cargarPerfil(guardada);
-} catch (_e) {}
+      formLogin.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const clave = inputClave.value.trim().toUpperCase();
+        if (!clave) return;
+
+        const btnSubmit = formLogin.querySelector('button[type="submit"]');
+        errorClave.textContent = "Comprobando...";
+        if (btnSubmit) btnSubmit.disabled = true;
+
+        try {
+          const ok = await cargarPerfil(clave);
+          if (!ok) {
+            errorClave.textContent = "Contraseña no válida. Revisa el sobre o la Hoja 3.";
+            return;
+          }
+          errorClave.textContent = "";
+          try { sessionStorage.setItem(STORAGE_KEY, clave); } catch (_e) {}
+        } catch (err) {
+          errorClave.textContent = "Error al consultar las hojas: " + err.message;
+        } finally {
+          if (btnSubmit) btnSubmit.disabled = false;
+        }
+      });
+
+      btnActualizar.addEventListener("click", async () => {
+        let clave = claveActiva;
+        if (!clave) {
+          try { clave = (sessionStorage.getItem(STORAGE_KEY) || "").trim().toUpperCase(); } catch (_e) {}
+        }
+        if (!clave) return;
+
+        const textoOriginal = btnActualizar.textContent;
+        btnActualizar.disabled = true;
+        btnActualizar.textContent = "Actualizando...";
+        try {
+          await cargarPerfil(clave);
+        } finally {
+          btnActualizar.disabled = false;
+          btnActualizar.textContent = textoOriginal;
+        }
+      });
+
+      btnSalir.addEventListener("click", () => {
+        claveActiva = null;
+        try { sessionStorage.removeItem(STORAGE_KEY); } catch (_e) {}
+        errorClave.textContent = "";
+        estadoSync.textContent = "Hoja1 + Hoja3";
+        inputClave.value = "";
+        vistaPerfil.style.display = "none";
+        vistaLogin.style.display = "block";
+        inputClave.focus();
+      });
+
+      (async () => {
+        try {
+          const guardada = sessionStorage.getItem(STORAGE_KEY);
+          if (guardada) {
+            await cargarPerfil(guardada.trim().toUpperCase());
+          }
+        } catch (_e) {}
+      })();
     })();
   </script>
 </body>
 </html>
+
+```
