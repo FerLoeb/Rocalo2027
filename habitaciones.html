@@ -1,3 +1,26 @@
+En tu `habitaciones.html` hay **3 fallos claros** que impiden que funcione como esperas:
+
+* **Falta `STORAGE_KEY`:** `cargarEstadoLocal()` y `guardarEstadoLocal()` usan `STORAGE_KEY`, pero la constante no está declarada en el script. Eso lanza un `ReferenceError` al arrancar y rompe el estado local.
+* **No se lee `Hab_config`:** tienes `HAB_CONFIG_CSV_URL` configurada, pero no existe ninguna función que la descargue ni que actualice `HABITACIONES_CONFIG`, por lo que siempre se pintan las habitaciones fijas del respaldo.
+* **No se lee `Hab_log`:** tienes `HAB_LOG_CSV_URL` configurada, pero no se reconstruyen `reservas` (ocupantes y preferencias) desde el CSV al abrir o pulsar **Actualizar**.
+
+
+
+### Cambios mínimos para arreglarlo
+
+1. **Declara `STORAGE_KEY` y el parser CSV general** junto a las URLs:
+```javascript
+const STORAGE_KEY = "rocalo_habitaciones_v1";
+
+```
+
+
+2. **Carga `Hab_config` antes de inicializar `reservas`** (y en el botón **Actualizar**), asegurándote de filtrar solo `CHICO` o `CHICA` y de inicializar `reservas[h.id]` para cada ID nuevo.
+3. **Reconstruye `reservas` desde `HAB_LOG_CSV_URL`** (si está publicada) aplicando cada fila en orden (`apuntar`, `salir`, `preferencias`) para que lo que ya esté en `Hab_log` aparezca en pantalla.
+
+### `habitaciones.html` corregido
+
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -406,20 +429,19 @@
     (function () {
       "use strict";
 
-      // Opcional: pega aquí la URL de tu Google Apps Script Web App para guardar en Hoja 4
+      const STORAGE_KEY = "rocalo_habitaciones_v1";
       const HOJA1_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTEEN_tvfJhfeXnvFIcWHuMWXaMxGVLl0-fWqokGLOMgCf6-spJit2HkwZohUuDC_p9K8ByMNo-ncn2/pub?gid=0&single=true&output=csv";
-      const HAB_CONFIG_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTEEN_tvfJhfeXnvFIcWHuMWXaMxGVLl0-fWqokGLOMgCf6-spJit2HkwZohUuDC_p9K8ByMNo-ncn2/pub?gid=1092983057&single=true&output=csv"; // Opcional: CSV publicado de Hab_config
-      const HAB_LOG_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTEEN_tvfJhfeXnvFIcWHuMWXaMxGVLl0-fWqokGLOMgCf6-spJit2HkwZohUuDC_p9K8ByMNo-ncn2/pub?gid=1087416345&single=true&output=csv";    // Opcional: CSV publicado de Hab_log para leer reservas reales
-      const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw83jFvpEJuH4GR1kwGmA2pipObi2XxzHeVKPfhuNnIZ34UFoC0p_rnEW6YFp5WrYvwAA/exec";    // URL /exec de tu Google Apps Script
+      const HAB_CONFIG_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTEEN_tvfJhfeXnvFIcWHuMWXaMxGVLl0-fWqokGLOMgCf6-spJit2HkwZohUuDC_p9K8ByMNo-ncn2/pub?gid=1092983057&single=true&output=csv";
+      const HAB_LOG_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTEEN_tvfJhfeXnvFIcWHuMWXaMxGVLl0-fWqokGLOMgCf6-spJit2HkwZohUuDC_p9K8ByMNo-ncn2/pub?gid=1087416345&single=true&output=csv";
+      const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw83jFvpEJuH4GR1kwGmA2pipObi2XxzHeVKPfhuNnIZ34UFoC0p_rnEW6YFp5WrYvwAA/exec";
 
-let HABITACIONES_CONFIG = [
-  { id: "H1", nombre: "Cuarto del Torreón", genero: "CHICO", capacidad: 2, camas: ["Cama de matrimonio", "Cama de matrimonio"] },
-  { id: "H2", nombre: "Alcoba de la Chimenea", genero: "CHICA", capacidad: 3, camas: ["Cama doble", "Cama individual", "Cama individual"] },
-  { id: "H3", nombre: "Buhardilla del Roble", genero: "CHICO", capacidad: 4, camas: ["Litera 1 (arriba)", "Litera 1 (abajo)", "Litera 2 (arriba)", "Litera 2 (abajo)"] },
-  { id: "H4", nombre: "Cámara del Mirador", genero: "CHICA", capacidad: 2, camas: ["Cama individual", "Cama individual"] }
-];
+      let HABITACIONES_CONFIG = [
+        { id: "H1", nombre: "Cuarto del Torreón", genero: "CHICO", capacidad: 2, camas: ["Cama de matrimonio", "Cama de matrimonio"] },
+        { id: "H2", nombre: "Alcoba de la Chimenea", genero: "CHICA", capacidad: 3, camas: ["Cama doble", "Cama individual", "Cama individual"] },
+        { id: "H3", nombre: "Buhardilla del Roble", genero: "CHICO", capacidad: 4, camas: ["Litera 1 (arriba)", "Litera 1 (abajo)", "Litera 2 (arriba)", "Litera 2 (abajo)"] },
+        { id: "H4", nombre: "Cámara del Mirador", genero: "CHICA", capacidad: 2, camas: ["Cama individual", "Cama individual"] }
+      ];
 
-      // Género estricto por persona (respaldo si la Hoja 1 no tiene columna de género)
       const PERSONAS_RESPALDO = [
         { nombre: "Amaya", genero: "CHICA" },
         { nombre: "Ana", genero: "CHICA" },
@@ -433,13 +455,76 @@ let HABITACIONES_CONFIG = [
 
       let personas = PERSONAS_RESPALDO.slice();
       let personaActiva = "";
-      let reservas = {}; // { [habId]: { ocupantes: [nombre, ...], preferenciasPorPersona: { [nombre]: [compi, ...] } } }
+      let reservas = {};
       let mensajesHab = {};
+
+      function normalizar(texto = "") {
+        return texto
+          .toString()
+          .trim()
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+      }
 
       function normalizarGeneroEstricto(valor) {
         const v = String(valor || "").trim().toUpperCase();
         if (v === "CHICA" || v === "MUJER" || v === "F" || v === "FEMENINO") return "CHICA";
         return "CHICO";
+      }
+
+      function parsearCSV(texto) {
+        const filas = [];
+        let fila = [];
+        let celda = "";
+        let enComillas = false;
+
+        for (let i = 0; i < texto.length; i++) {
+          const ch = texto[i];
+          const next = texto[i + 1];
+          if (ch === '"') {
+            if (enComillas && next === '"') {
+              celda += '"';
+              i++;
+            } else {
+              enComillas = !enComillas;
+            }
+          } else if (ch === "," && !enComillas) {
+            fila.push(celda.trim());
+            celda = "";
+          } else if ((ch === "\n" || ch === "\r") && !enComillas) {
+            if (ch === "\r" && next === "\n") i++;
+            fila.push(celda.trim());
+            if (fila.some((c) => c !== "")) filas.push(fila);
+            fila = [];
+            celda = "";
+          } else {
+            celda += ch;
+          }
+        }
+        if (celda.length > 0 || fila.length > 0) {
+          fila.push(celda.trim());
+          if (fila.some((c) => c !== "")) filas.push(fila);
+        }
+        return filas;
+      }
+
+      async function fetchCSV(url) {
+        if (!url) return null;
+        const sep = url.includes("?") ? "&" : "?";
+        const res = await fetch(`${url}${sep}_t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const csv = await res.text();
+        if (/^\s*<!doctype html|<html/i.test(csv)) throw new Error("HTML");
+        return parsearCSV(csv);
+      }
+
+      function asegurarReservas() {
+        for (const h of HABITACIONES_CONFIG) {
+          if (!reservas[h.id]) reservas[h.id] = { ocupantes: [], preferenciasPorPersona: {} };
+          if (!Array.isArray(reservas[h.id].ocupantes)) reservas[h.id].ocupantes = [];
+          if (!reservas[h.id].preferenciasPorPersona) reservas[h.id].preferenciasPorPersona = {};
+        }
       }
 
       function cargarEstadoLocal() {
@@ -450,51 +535,129 @@ let HABITACIONES_CONFIG = [
             if (parsed && typeof parsed === "object") reservas = parsed;
           }
         } catch (_e) {}
-        for (const h of HABITACIONES_CONFIG) {
-          if (!reservas[h.id]) reservas[h.id] = { ocupantes: [], preferenciasPorPersona: {} };
-          if (!Array.isArray(reservas[h.id].ocupantes)) reservas[h.id].ocupantes = [];
-          if (!reservas[h.id].preferenciasPorPersona) reservas[h.id].preferenciasPorPersona = {};
-        }
+        asegurarReservas();
       }
 
       function guardarEstadoLocal() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(reservas)); } catch (_e) {}
       }
 
-      function parsearPersonasCSV(texto) {
-        const lineas = texto.split(/\r?\n/).filter((l) => l.trim());
-        if (lineas.length < 2) return [];
-        const headers = lineas[0].split(",").map((h) => h.replace(/^"|"$/g, "").trim().toLowerCase());
-        const iNom = Math.max(0, headers.findIndex((h) => ["agente", "jugador", "nombre"].includes(h)));
-        const iGen = headers.findIndex((h) => ["genero", "sexo"].includes(h));
+      async function cargarHabConfig() {
+        try {
+          const filas = await fetchCSV(HAB_CONFIG_CSV_URL);
+          if (!filas || filas.length < 2) return false;
+          const headers = filas[0].map(normalizar);
+          const iId = Math.max(0, headers.indexOf("id"));
+          const iNom = Math.max(1, headers.indexOf("nombre"));
+          const iGen = Math.max(2, headers.indexOf("genero"));
+          const iCap = Math.max(3, headers.indexOf("capacidad"));
+          const iCam = Math.max(4, headers.indexOf("camas"));
 
-        const mapaRespaldo = new Map(PERSONAS_RESPALDO.map((p) => [p.nombre.toLowerCase(), p.genero]));
-        const lista = [];
-        for (const l of lineas.slice(1)) {
-          const cols = l.split(",").map((c) => c.replace(/^"|"$/g, "").trim());
-          const nombre = cols[iNom];
-          if (!nombre) continue;
-          const genCSV = iGen >= 0 ? cols[iGen] : "";
-          const genero = genCSV ? normalizarGeneroEstricto(genCSV) : (mapaRespaldo.get(nombre.toLowerCase()) || "CHICO");
-          lista.push({ nombre, genero });
+          const cargadas = filas.slice(1)
+            .map((r) => {
+              const id = String(r[iId] || "").trim();
+              const genRaw = String(r[iGen] || "").trim().toUpperCase();
+              if (!id || (genRaw !== "CHICO" && genRaw !== "CHICA")) return null;
+              const capacidad = Math.max(1, parseInt(r[iCap], 10) || 1);
+              const camas = String(r[iCam] || "").split(/[|;]+/).map((c) => c.trim()).filter(Boolean);
+              return {
+                id,
+                nombre: String(r[iNom] || id).trim(),
+                genero: genRaw,
+                capacidad,
+                camas: camas.length ? camas : Array.from({ length: capacidad }, (_, idx) => `Plaza ${idx + 1}`)
+              };
+            })
+            .filter(Boolean);
+
+          if (cargadas.length) {
+            HABITACIONES_CONFIG = cargadas;
+            asegurarReservas();
+            return true;
+          }
+        } catch (err) {
+          console.warn("Hab_config:", err);
         }
-        return lista;
+        return false;
+      }
+
+      async function cargarHabLog() {
+        try {
+          const filas = await fetchCSV(HAB_LOG_CSV_URL);
+          if (!filas || filas.length < 2) return false;
+          const headers = filas[0].map(normalizar);
+          const iAcc = Math.max(1, headers.indexOf("accion"));
+          const iHab = Math.max(2, headers.indexOf("habitacion_id"));
+          const iPer = Math.max(3, headers.indexOf("persona"));
+          const iPref = Math.max(5, headers.indexOf("preferencias"));
+
+          const configMap = new Map(HABITACIONES_CONFIG.map((h) => [h.id, h]));
+          const reconstruidas = {};
+          for (const h of HABITACIONES_CONFIG) {
+            reconstruidas[h.id] = { ocupantes: [], preferenciasPorPersona: {} };
+          }
+
+          for (const r of filas.slice(1)) {
+            const accion = normalizar(r[iAcc] || "");
+            const habId = String(r[iHab] || "").trim();
+            const persona = String(r[iPer] || "").trim();
+            const hab = configMap.get(habId);
+            if (!hab || !persona) continue;
+
+            if (accion === "apuntar") {
+              for (const h of HABITACIONES_CONFIG) {
+                reconstruidas[h.id].ocupantes = reconstruidas[h.id].ocupantes.filter((n) => n !== persona);
+              }
+              if (reconstruidas[habId].ocupantes.length < hab.capacidad) {
+                reconstruidas[habId].ocupantes.push(persona);
+              }
+            } else if (accion === "salir") {
+              reconstruidas[habId].ocupantes = reconstruidas[habId].ocupantes.filter((n) => n !== persona);
+            } else if (accion === "preferencias") {
+              const prefs = String(r[iPref] || "")
+                .split(/[;|,]+/)
+                .map((x) => x.trim())
+                .filter(Boolean)
+                .slice(0, hab.capacidad + 1);
+              reconstruidas[habId].preferenciasPorPersona[persona] = prefs;
+            }
+          }
+
+          reservas = reconstruidas;
+          guardarEstadoLocal();
+          return true;
+        } catch (err) {
+          console.warn("Hab_log:", err);
+        }
+        return false;
       }
 
       async function cargarPersonas() {
         try {
-          const sep = HOJA1_CSV_URL.includes("?") ? "&" : "?";
-          const res = await fetch(`${HOJA1_CSV_URL}${sep}_t=${Date.now()}`, { cache: "no-store" });
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          const csv = await res.text();
-          if (/^\s*<!doctype html|<html/i.test(csv)) throw new Error("HTML");
-          const parsed = parsearPersonasCSV(csv);
-          if (parsed.length) personas = parsed;
-          document.getElementById("estadoSync").textContent = `Censo Hoja 1 · ${personas.length} personas · Solo CHICO o CHICA`;
-        } catch (_e) {
-          personas = PERSONAS_RESPALDO.slice();
-          document.getElementById("estadoSync").textContent = "Censo local de respaldo · Solo CHICO o CHICA";
+          const filas = await fetchCSV(HOJA1_CSV_URL);
+          if (!filas || filas.length < 2) throw new Error("CSV vacío");
+          const headers = filas[0].map(normalizar);
+          const iNom = Math.max(0, headers.findIndex((h) => ["agente", "jugador", "nombre"].includes(h)));
+          const iGen = headers.findIndex((h) => ["genero", "sexo"].includes(h));
+
+          const mapaRespaldo = new Map(PERSONAS_RESPALDO.map((p) => [normalizar(p.nombre), p.genero]));
+          const lista = [];
+          for (const cols of filas.slice(1)) {
+            const nombre = String(cols[iNom] || "").trim();
+            if (!nombre) continue;
+            const genCSV = iGen >= 0 ? cols[iGen] : "";
+            const genero = genCSV ? normalizarGeneroEstricto(genCSV) : (mapaRespaldo.get(normalizar(nombre)) || "CHICO");
+            lista.push({ nombre, genero });
+          }
+          if (lista.length) {
+            personas = lista;
+            return true;
+          }
+        } catch (err) {
+          console.warn("Hoja 1:", err);
         }
+        personas = PERSONAS_RESPALDO.slice();
+        return false;
       }
 
       function obtenerPersona(nombre) {
@@ -528,12 +691,16 @@ let HABITACIONES_CONFIG = [
 
       async function sincronizarAppsScript(payload) {
         if (!APPS_SCRIPT_URL) return;
-        await fetch(APPS_SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
+        try {
+          await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        } catch (err) {
+          console.warn("Apps Script:", err);
+        }
       }
 
       function renderHabitaciones() {
@@ -702,27 +869,38 @@ let HABITACIONES_CONFIG = [
         }).join("");
       }
 
+      async function recargarTodo() {
+        const [okPersonas, okConfig, okLog] = await Promise.all([
+          cargarPersonas(),
+          cargarHabConfig(),
+          cargarHabLog()
+        ]);
+        const fuentes = [
+          okPersonas ? "Hoja 1" : "Censo local",
+          okConfig ? "Hab_config" : "Cuartos locales",
+          okLog ? "Hab_log" : "Estado local"
+        ];
+        document.getElementById("estadoSync").textContent = `${fuentes.join(" · ")} · Solo CHICO o CHICA`;
+        poblarDesplegable();
+        renderHabitaciones();
+        renderTablaRegistro();
+      }
+
       document.getElementById("selectPersona").addEventListener("change", (e) => {
         personaActiva = e.target.value;
         actualizarInfoPersona();
         renderHabitaciones();
       });
 
-      document.getElementById("btnRecargar").addEventListener("click", async () => {
-        await cargarPersonas();
-        poblarDesplegable();
-        renderHabitaciones();
-        renderTablaRegistro();
-      });
+      document.getElementById("btnRecargar").addEventListener("click", recargarTodo);
 
       (async () => {
         cargarEstadoLocal();
-        await cargarPersonas();
-        poblarDesplegable();
-        renderHabitaciones();
-        renderTablaRegistro();
+        await recargarTodo();
       })();
     })();
   </script>
 </body>
 </html>
+
+```
