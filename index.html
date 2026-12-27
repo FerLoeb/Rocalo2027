@@ -55,12 +55,12 @@
     .cabecera-inner {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 10px 16px;
+      padding: 8px 12px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px 12px;
     }
 
     .marca {
@@ -68,39 +68,42 @@
       flex-direction: column;
       text-decoration: none;
       color: #f7ecd6;
+      min-width: 0;
     }
 
     .marca-titulo {
       font-family: "Cinzel", Georgia, serif;
       font-weight: 900;
-      font-size: 22px;
-      letter-spacing: 0.08em;
+      font-size: 20px;
+      letter-spacing: 0.07em;
       line-height: 1.05;
       text-shadow: 0 2px 2px rgba(0, 0, 0, 0.8);
+      white-space: nowrap;
     }
 
     .marca-sub {
       font-size: 11px;
       color: #cbb58d;
       letter-spacing: 0.03em;
+      white-space: nowrap;
     }
 
     .nav-indice {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
 
     .nav-indice a {
       text-decoration: none;
       color: #ead8b7;
       font-family: "Cinzel", serif;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 7px 12px;
+      padding: 6px 10px;
       border-radius: 4px;
       border: 1px solid transparent;
+      white-space: nowrap;
       transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
@@ -115,17 +118,18 @@
     .btn-perfil {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       cursor: pointer;
       text-decoration: none;
       font-family: "Cinzel", serif;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12.5px;
       color: #f9efd9;
       background: linear-gradient(180deg, #4b3523 0%, #2d1f14 100%);
       border: 1px solid #9b7e58;
       border-radius: 5px;
-      padding: 7px 13px;
+      padding: 6px 11px;
+      white-space: nowrap;
       box-shadow: inset 0 1px 0 rgba(255, 236, 198, 0.2), 0 3px 8px rgba(0, 0, 0, 0.5);
     }
 
@@ -137,32 +141,33 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      line-height: 1.15;
+      line-height: 1.1;
     }
 
     .perfil-estado-chip {
       font-family: "Lora", serif;
       font-size: 10px;
       font-weight: 600;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       color: #d9c49e;
     }
 
     .tablero {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 22px 16px 56px;
+      padding: 16px 12px 48px;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 18px;
     }
 
     .marco-madera {
       position: relative;
+      scroll-margin-top: 108px;
       background: linear-gradient(180deg, #352418 0%, #23170f 100%);
       border: 3px solid var(--madera-borde);
       border-radius: 6px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: inset 0 0 0 2px #140d08, 0 12px 26px rgba(0, 0, 0, 0.6);
     }
 
@@ -170,28 +175,28 @@
     .marco-madera::after {
       content: "";
       position: absolute;
-      top: 9px;
-      width: 10px;
-      height: 10px;
+      top: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 35%, #d6be96, #5e4931 70%, #24190f);
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
     }
-    .marco-madera::before { left: 9px; }
-    .marco-madera::after { right: 9px; }
+    .marco-madera::before { left: 8px; }
+    .marco-madera::after { right: 8px; }
 
     .titulo-seccion {
       margin: 0 0 4px;
       font-family: "Cinzel", serif;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: #f6e8ce;
       text-align: center;
     }
 
     .subtitulo-seccion {
-      margin: 0 0 16px;
+      margin: 0 0 14px;
       font-size: 13px;
       color: #cbb58d;
       text-align: center;
@@ -203,18 +208,18 @@
       color: var(--tinta);
       border: 1px solid #967950;
       border-radius: 3px;
-      padding: 18px 20px;
+      padding: 18px 16px;
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(120, 86, 46, 0.16);
     }
 
     .pergamino::before {
       content: "";
       position: absolute;
-      top: 8px;
+      top: 7px;
       left: 50%;
       transform: translateX(-50%);
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       background: radial-gradient(circle at 32% 32%, #e5c68d, #8d3124 72%, #3a120c);
       box-shadow: 0 2px 3px rgba(0, 0, 0, 0.65);
@@ -241,7 +246,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px 10px;
       margin-bottom: 12px;
     }
 
@@ -261,7 +266,9 @@
       background: #2f2015;
       border: 1px solid #8a704e;
       border-radius: 4px;
-      padding: 6px 11px;
+      padding: 6px 10px;
+      min-height: 34px;
+      white-space: nowrap;
     }
 
     .btn-tabla:hover,
@@ -290,21 +297,24 @@
       border-radius: 50%;
       background: #67c97c;
       display: inline-block;
+      flex-shrink: 0;
     }
 
-    input[type="text"] {
+    .input-buscar {
       font-family: "Lora", serif;
-      font-size: 14px;
-      padding: 8px 12px;
+      font-size: 13px;
+      padding: 6px 10px;
       border-radius: 4px;
       border: 1px solid #7d6241;
       background: #fdf7ea;
       color: var(--tinta);
-      min-width: 210px;
+      min-width: 190px;
+      min-height: 34px;
     }
 
     .tabla-wrap {
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       background: var(--pergamino-claro);
       border: 2px solid #8a6f49;
       border-radius: 4px;
@@ -359,18 +369,14 @@
       border: 1px solid rgba(143, 45, 36, 0.45);
     }
 
-    #googleSheetHtmlSlot {
-      margin-top: 14px;
-    }
+    #googleSheetHtmlSlot { margin-top: 14px; }
+    #googleSheetHtmlSlot:empty { display: none; }
 
-    #googleSheetHtmlSlot:empty {
-      display: none;
-    }
-
-    .grid-misiones {
+    .grid-misiones,
+    .grid-reglamento {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
+      gap: 14px;
     }
 
     .mision-pts {
@@ -386,18 +392,101 @@
       border-radius: 3px;
     }
 
-    .grid-reglamento {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-    }
-
     .lista-reglas {
       margin: 6px 0 0;
       padding-left: 18px;
       color: #352417;
       font-size: 14px;
       line-height: 1.55;
+    }
+
+    @media (max-width: 640px) {
+      .cabecera-inner {
+        padding: 8px 10px;
+      }
+
+      .marca-titulo {
+        font-size: 17.5px;
+      }
+
+      .marca-sub {
+        display: none;
+      }
+
+      .btn-perfil {
+        padding: 5px 9px;
+        gap: 6px;
+        font-size: 12px;
+      }
+
+      .nav-indice {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+
+      .nav-indice::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-indice a {
+        font-size: 12px;
+        padding: 5px 9px;
+      }
+
+      .tablero {
+        padding: 12px 8px 36px;
+        gap: 14px;
+      }
+
+      .marco-madera {
+        scroll-margin-top: 94px;
+        padding: 14px 10px;
+      }
+
+      .titulo-seccion {
+        font-size: 17.5px;
+      }
+
+      .barra-controles {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .grupo-botones {
+        flex: 1 1 auto;
+      }
+
+      .btn-filtro {
+        flex: 1 1 0;
+        text-align: center;
+      }
+
+      .estado-sync {
+        justify-content: space-between;
+      }
+
+      .input-buscar {
+        width: 100%;
+        min-width: 0;
+      }
+
+      table.ranking-individual {
+        font-size: 13px;
+      }
+
+      table.ranking-individual th,
+      table.ranking-individual td {
+        padding: 8px 8px;
+      }
+
+      .grid-misiones,
+      .grid-reglamento {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -409,15 +498,8 @@
         <span class="marca-sub">Juego de Fin de Semana · Edición Nocturna</span>
       </a>
 
-      <nav class="nav-indice" aria-label="Índice principal">
-        <a href="#inicio">Inicio</a>
-        <a href="#puntuacion">Puntuacion</a>
-        <a href="#secundarias">Misiones secundarias</a>
-        <a href="#reglamento">Reglamento</a>
-      </nav>
-
       <a class="btn-perfil" href="mi-perfil.html">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="12" cy="12" r="9.5" />
           <circle cx="8.8" cy="10" r="1.2" fill="currentColor" stroke="none" />
           <circle cx="15.2" cy="10" r="1.2" fill="currentColor" stroke="none" />
@@ -428,6 +510,13 @@
           <span class="perfil-estado-chip" id="cabeceraPerfilEstado">Mi perfil</span>
         </span>
       </a>
+
+      <nav class="nav-indice" aria-label="Índice principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#puntuacion">Puntuacion</a>
+        <a href="#secundarias">Misiones secundarias</a>
+        <a href="#reglamento">Reglamento</a>
+      </nav>
     </div>
   </header>
 
@@ -445,8 +534,10 @@
           </div>
 
           <div class="estado-sync">
-            <span class="punto-vivo" aria-hidden="true"></span>
-            <span id="textoEstadoSync">Cargando...</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;">
+              <span class="punto-vivo" aria-hidden="true"></span>
+              <span id="textoEstadoSync">Cargando...</span>
+            </span>
             <button type="button" class="btn-tabla" id="btnActualizarRanking">Actualizar ahora</button>
           </div>
         </div>
@@ -481,7 +572,7 @@
         </div>
 
         <div class="estado-sync">
-          <input type="text" id="inputBuscarMision" placeholder="Buscar misión o zona..." style="min-width:190px; padding:6px 10px; font-size:12.5px;" />
+          <input type="text" class="input-buscar" id="inputBuscarMision" placeholder="Buscar misión o zona..." />
           <span id="textoEstadoSecundarias">Hoja2</span>
           <button type="button" class="btn-tabla" id="btnActualizarSecundarias">Recargar</button>
         </div>
