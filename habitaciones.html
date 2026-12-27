@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habitaciones · RÓCALO 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --madera-oscura: #1c130d;
+      --madera-borde: #4b3423;
+      --herraje: #7c674c;
+      --pergamino: #ead8b7;
+      --pergamino-claro: #f5ebd4;
+      --pergamino-sombra: #c5ad84;
+      --tinta: #231810;
+      --tinta-suave: #5a4635;
+      --chico: #264f73;
+      --chica: #7d3556;
+      --libre: #2f6b3c;
+      --error: #8f2d24;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Lora", Georgia, serif;
+      color: #f4ead5;
+      background-color: var(--madera-oscura);
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 224, 185, 0.025) 0px,
+          rgba(255, 224, 185, 0.025) 2px,
+          rgba(0, 0, 0, 0.22) 3px,
+          rgba(0, 0, 0, 0.22) 18px
+        ),
+        linear-gradient(180deg, #160f0a 0%, #241810 45%, #140d08 100%);
+    }
+
+    .cabecera {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: linear-gradient(180deg, #2d1e14 0%, #1a110b 100%);
+      border-bottom: 3px solid var(--madera-borde);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+    }
+
+    .cabecera-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .marca {
+      text-decoration: none;
+      color: #f7ecd6;
+      font-family: "Cinzel", serif;
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: 0.08em;
+    }
+
+    .btn-madera {
+      cursor: pointer;
+      text-decoration: none;
+      font-family: "Cinzel", serif;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #f9efd9;
+      background: linear-gradient(180deg, #4b3523 0%, #2d1f14 100%);
+      border: 1px solid #9b7e58;
+      border-radius: 5px;
+      padding: 7px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-madera:hover { background: linear-gradient(180deg, #5c422c 0%, #372619 100%); }
+    .btn-madera:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .contenedor {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 14px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .marco-madera {
+      position: relative;
+      background: linear-gradient(180deg, #352418 0%, #23170f 100%);
+      border: 3px solid var(--madera-borde);
+      border-radius: 6px;
+      padding: 20px 16px;
+      box-shadow: inset 0 0 0 2px #140d08, 0 12px 26px rgba(0, 0, 0, 0.6);
+    }
+
+    .marco-madera::before,
+    .marco-madera::after {
+      content: "";
+      position: absolute;
+      top: 9px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #d6be96, #5e4931 70%, #24190f);
+    }
+    .marco-madera::before { left: 9px; }
+    .marco-madera::after { right: 9px; }
+
+    h1, h2 {
+      margin: 0 0 6px;
+      font-family: "Cinzel", serif;
+      text-align: center;
+      color: #f6e8ce;
+      letter-spacing: 0.05em;
+    }
+    h1 { font-size: 24px; }
+    h2 { font-size: 19px; }
+
+    .sub {
+      margin: 0 0 16px;
+      text-align: center;
+      font-size: 13.5px;
+      color: #cbb58d;
+    }
+
+    .pergamino {
+      position: relative;
+      background: linear-gradient(180deg, var(--pergamino-claro) 0%, var(--pergamino) 65%, var(--pergamino-sombra) 100%);
+      color: var(--tinta);
+      border: 1px solid #967950;
+      border-radius: 3px;
+      padding: 20px 16px 16px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(120, 86, 46, 0.16);
+    }
+
+    .pergamino::before {
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 32%, #e5c68d, #8d3124 72%, #3a120c);
+    }
+
+    .barra-identidad {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 220px;
+      flex: 1 1 240px;
+    }
+
+    .campo label {
+      font-family: "Cinzel", serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--tinta-suave);
+    }
+
+    select {
+      font-family: "Lora", serif;
+      font-size: 14px;
+      padding: 8px 10px;
+      border-radius: 4px;
+      border: 1px solid #7d6241;
+      background: #fdf7ea;
+      color: var(--tinta);
+    }
+
+    .chip-persona {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 4px;
+      background: rgba(58, 39, 25, 0.1);
+      border: 1px solid rgba(90, 65, 36, 0.35);
+    }
+
+    .grid-habitaciones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .cabecera-hab {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .cabecera-hab h3 {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 18px;
+    }
+
+    .badge {
+      font-family: "Cinzel", serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 3px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .badge-chico {
+      color: var(--chico);
+      background: rgba(38, 79, 115, 0.14);
+      border-color: rgba(38, 79, 115, 0.45);
+    }
+
+    .badge-chica {
+      color: var(--chica);
+      background: rgba(125, 53, 86, 0.14);
+      border-color: rgba(125, 53, 86, 0.45);
+    }
+
+    .meta-hab {
+      margin: 8px 0 12px;
+      font-size: 13.5px;
+      color: var(--tinta-suave);
+    }
+
+    .camas-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .cama-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 4px;
+      font-size: 13.5px;
+      background: rgba(255, 250, 238, 0.72);
+      border: 1px solid rgba(122, 92, 54, 0.35);
+    }
+
+    .cama-libre { color: var(--libre); font-weight: 700; }
+
+    .bloque-companeros {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(90, 65, 36, 0.4);
+    }
+
+    .companeros-cab {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .companeros-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .check-compi {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      background: rgba(255, 250, 238, 0.65);
+      border: 1px solid rgba(122, 92, 54, 0.35);
+      cursor: pointer;
+    }
+
+    .check-compi input { margin: 0; }
+
+    .acciones-hab {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mensaje-estado {
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      min-height: 18px;
+    }
+
+    .msg-ok { color: var(--libre); }
+    .msg-err { color: var(--error); }
+
+    .tabla-wrap {
+      overflow-x: auto;
+      background: var(--pergamino-claro);
+      border: 2px solid #8a6f49;
+      border-radius: 4px;
+    }
+
+    table.registro {
+      width: 100%;
+      border-collapse: collapse;
+      color: var(--tinta);
+      font-size: 13.5px;
+    }
+
+    table.registro th,
+    table.registro td {
+      padding: 9px 11px;
+      border-bottom: 1px solid rgba(110, 82, 46, 0.25);
+      text-align: left;
+    }
+
+    table.registro th {
+      background: #3a2719;
+      color: #f6e8ce;
+      font-family: "Cinzel", serif;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="cabecera-inner">
+      <a class="marca" href="index.html">RÓCALO 2027</a>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn-madera" id="btnRecargar">Actualizar</button>
+        <a class="btn-madera" href="index.html">← Inicio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="marco-madera">
+      <h1>RECEPCIÓN DE HABITACIONES</h1>
+      <p class="sub" id="estadoSync">Elige quién eres en el desplegable · Sin contraseña · Solo habitaciones CHICO o CHICA</p>
+
+      <div class="pergamino barra-identidad">
+        <div class="campo">
+          <label for="selectPersona">¿Quién eres?</label>
+          <select id="selectPersona"></select>
+        </div>
+        <div class="chip-persona" id="infoPersona">Cargando censo...</div>
+      </div>
+    </section>
+
+    <section class="marco-madera">
+      <h2>HABITACIONES DISPONIBLES</h2>
+      <p class="sub">Puedes pedir hasta <strong>capacidad + 1</strong> preferencias en «Con quiénes querrías ir»</p>
+      <div class="grid-habitaciones" id="gridHabitaciones"></div>
+    </section>
+
+    <section class="marco-madera">
+      <h2>REGISTRO ACTUAL</h2>
+      <p class="sub">Ocupación y preferencias registradas</p>
+      <div class="tabla-wrap">
+        <table class="registro">
+          <thead>
+            <tr>
+              <th>Habitación</th>
+              <th>Género</th>
+              <th>Camas</th>
+              <th>Ocupantes</th>
+              <th>Preferencias (máx. cap. + 1)</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpoRegistro"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Opcional: pega aquí la URL de tu Google Apps Script Web App para guardar en Hoja 4
+      const HAB_CONFIG_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTEEN_tvfJhfeXnvFIcWHuMWXaMxGVLl0-fWqokGLOMgCf6-spJit2HkwZohUuDC_p9K8ByMNo-ncn2/pub?gid=1092983057&single=true&output=csv"; // Opcional: CSV publicado de Hab_config
+      const HAB_LOG_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTEEN_tvfJhfeXnvFIcWHuMWXaMxGVLl0-fWqokGLOMgCf6-spJit2HkwZohUuDC_p9K8ByMNo-ncn2/pub?gid=1087416345&single=true&output=csv";    // Opcional: CSV publicado de Hab_log para leer reservas reales
+      const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw83jFvpEJuH4GR1kwGmA2pipObi2XxzHeVKPfhuNnIZ34UFoC0p_rnEW6YFp5WrYvwAA/exec";    // URL /exec de tu Google Apps Script
+
+let HABITACIONES_CONFIG = [
+  { id: "H1", nombre: "Cuarto del Torreón", genero: "CHICO", capacidad: 2, camas: ["Cama de matrimonio", "Cama de matrimonio"] },
+  { id: "H2", nombre: "Alcoba de la Chimenea", genero: "CHICA", capacidad: 3, camas: ["Cama doble", "Cama individual", "Cama individual"] },
+  { id: "H3", nombre: "Buhardilla del Roble", genero: "CHICO", capacidad: 4, camas: ["Litera 1 (arriba)", "Litera 1 (abajo)", "Litera 2 (arriba)", "Litera 2 (abajo)"] },
+  { id: "H4", nombre: "Cámara del Mirador", genero: "CHICA", capacidad: 2, camas: ["Cama individual", "Cama individual"] }
+];
+
+      // Género estricto por persona (respaldo si la Hoja 1 no tiene columna de género)
+      const PERSONAS_RESPALDO = [
+        { nombre: "Amaya", genero: "CHICA" },
+        { nombre: "Ana", genero: "CHICA" },
+        { nombre: "Gon", genero: "CHICO" },
+        { nombre: "Iria", genero: "CHICA" },
+        { nombre: "Lucía", genero: "CHICA" },
+        { nombre: "María", genero: "CHICA" },
+        { nombre: "Marina", genero: "CHICA" },
+        { nombre: "Ro", genero: "CHICO" }
+      ];
+
+      let personas = PERSONAS_RESPALDO.slice();
+      let personaActiva = "";
+      let reservas = {}; // { [habId]: { ocupantes: [nombre, ...], preferenciasPorPersona: { [nombre]: [compi, ...] } } }
+      let mensajesHab = {};
+
+      function normalizarGeneroEstricto(valor) {
+        const v = String(valor || "").trim().toUpperCase();
+        if (v === "CHICA" || v === "MUJER" || v === "F" || v === "FEMENINO") return "CHICA";
+        return "CHICO";
+      }
+
+      function cargarEstadoLocal() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") reservas = parsed;
+          }
+        } catch (_e) {}
+        for (const h of HABITACIONES_CONFIG) {
+          if (!reservas[h.id]) reservas[h.id] = { ocupantes: [], preferenciasPorPersona: {} };
+          if (!Array.isArray(reservas[h.id].ocupantes)) reservas[h.id].ocupantes = [];
+          if (!reservas[h.id].preferenciasPorPersona) reservas[h.id].preferenciasPorPersona = {};
+        }
+      }
+
+      function guardarEstadoLocal() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(reservas)); } catch (_e) {}
+      }
+
+      function parsearPersonasCSV(texto) {
+        const lineas = texto.split(/\r?\n/).filter((l) => l.trim());
+        if (lineas.length < 2) return [];
+        const headers = lineas[0].split(",").map((h) => h.replace(/^"|"$/g, "").trim().toLowerCase());
+        const iNom = Math.max(0, headers.findIndex((h) => ["agente", "jugador", "nombre"].includes(h)));
+        const iGen = headers.findIndex((h) => ["genero", "sexo"].includes(h));
+
+        const mapaRespaldo = new Map(PERSONAS_RESPALDO.map((p) => [p.nombre.toLowerCase(), p.genero]));
+        const lista = [];
+        for (const l of lineas.slice(1)) {
+          const cols = l.split(",").map((c) => c.replace(/^"|"$/g, "").trim());
+          const nombre = cols[iNom];
+          if (!nombre) continue;
+          const genCSV = iGen >= 0 ? cols[iGen] : "";
+          const genero = genCSV ? normalizarGeneroEstricto(genCSV) : (mapaRespaldo.get(nombre.toLowerCase()) || "CHICO");
+          lista.push({ nombre, genero });
+        }
+        return lista;
+      }
+
+      async function cargarPersonas() {
+        try {
+          const sep = HOJA1_CSV_URL.includes("?") ? "&" : "?";
+          const res = await fetch(`${HOJA1_CSV_URL}${sep}_t=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const csv = await res.text();
+          if (/^\s*<!doctype html|<html/i.test(csv)) throw new Error("HTML");
+          const parsed = parsearPersonasCSV(csv);
+          if (parsed.length) personas = parsed;
+          document.getElementById("estadoSync").textContent = `Censo Hoja 1 · ${personas.length} personas · Solo CHICO o CHICA`;
+        } catch (_e) {
+          personas = PERSONAS_RESPALDO.slice();
+          document.getElementById("estadoSync").textContent = "Censo local de respaldo · Solo CHICO o CHICA";
+        }
+      }
+
+      function obtenerPersona(nombre) {
+        return personas.find((p) => p.nombre === nombre) || personas[0];
+      }
+
+      function poblarDesplegable() {
+        const sel = document.getElementById("selectPersona");
+        sel.innerHTML = personas.map((p) => `<option value="${p.nombre}">${p.nombre} (${p.genero})</option>`).join("");
+        if (!personaActiva || !personas.some((p) => p.nombre === personaActiva)) {
+          personaActiva = personas[0] ? personas[0].nombre : "";
+        }
+        sel.value = personaActiva;
+        actualizarInfoPersona();
+      }
+
+      function actualizarInfoPersona() {
+        const p = obtenerPersona(personaActiva);
+        const habActual = HABITACIONES_CONFIG.find((h) => reservas[h.id].ocupantes.includes(p.nombre));
+        document.getElementById("infoPersona").innerHTML =
+          `Eres <strong>${p.nombre}</strong> · Género: <strong>${p.genero}</strong> · ` +
+          (habActual ? `Asignado a <strong>${habActual.nombre}</strong>` : "Sin habitación asignada");
+      }
+
+      function quitarDeOtrasHabitaciones(nombre, exceptId) {
+        for (const h of HABITACIONES_CONFIG) {
+          if (h.id === exceptId) continue;
+          reservas[h.id].ocupantes = reservas[h.id].ocupantes.filter((n) => n !== nombre);
+        }
+      }
+
+      async function sincronizarAppsScript(payload) {
+        if (!APPS_SCRIPT_URL) return;
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      }
+
+      function renderHabitaciones() {
+        const grid = document.getElementById("gridHabitaciones");
+        const yo = obtenerPersona(personaActiva);
+
+        grid.innerHTML = HABITACIONES_CONFIG.map((hab) => {
+          const estado = reservas[hab.id];
+          const maxPreferencias = hab.capacidad + 1;
+          const compatible = yo.genero === hab.genero;
+          const yaEstoy = estado.ocupantes.includes(yo.nombre);
+          const llena = estado.ocupantes.length >= hab.capacidad;
+          const misPrefs = Array.isArray(estado.preferenciasPorPersona[yo.nombre])
+            ? estado.preferenciasPorPersona[yo.nombre]
+            : [];
+
+          const candidatos = personas.filter((p) => p.nombre !== yo.nombre && p.genero === hab.genero);
+
+          const camasHtml = hab.camas.map((tipoCama, idx) => {
+            const ocupante = estado.ocupantes[idx];
+            return `
+              <div class="cama-item">
+                <span>Plaza ${idx + 1} · ${tipoCama}</span>
+                ${ocupante ? `<strong>${ocupante}</strong>` : `<span class="cama-libre">Libre</span>`}
+              </div>
+            `;
+          }).join("");
+
+          const compisHtml = candidatos.map((c) => {
+            const checked = misPrefs.includes(c.nombre);
+            const disabled = !checked && misPrefs.length >= maxPreferencias;
+            return `
+              <label class="check-compi">
+                <input type="checkbox" data-hab="${hab.id}" data-compi="${c.nombre}" ${checked ? "checked" : ""} ${disabled ? "disabled" : ""} />
+                <span>${c.nombre}</span>
+              </label>
+            `;
+          }).join("");
+
+          const msg = mensajesHab[hab.id];
+
+          return `
+            <article class="pergamino">
+              <div class="cabecera-hab">
+                <h3>${hab.nombre}</h3>
+                <span class="badge ${hab.genero === "CHICA" ? "badge-chica" : "badge-chico"}">${hab.genero}</span>
+              </div>
+              <p class="meta-hab">
+                Capacidad: <strong>${estado.ocupantes.length}/${hab.capacidad}</strong> ·
+                Camas: ${hab.camas.join(", ")}
+              </p>
+
+              <div class="camas-lista">${camasHtml}</div>
+
+              <div class="bloque-companeros">
+                <div class="companeros-cab">
+                  <span>¿Con quiénes querrías ir?</span>
+                  <span>${misPrefs.length}/${maxPreferencias} (cap. + 1)</span>
+                </div>
+                <div class="companeros-grid">${compisHtml || "<small>Sin compañeros del mismo género.</small>"}</div>
+              </div>
+
+              <div class="acciones-hab">
+                ${
+                  yaEstoy
+                    ? `<button type="button" class="btn-madera" data-accion="salir" data-hab="${hab.id}">Salir de esta habitación</button>`
+                    : `<button type="button" class="btn-madera" data-accion="apuntar" data-hab="${hab.id}" ${(!compatible || llena) ? "disabled" : ""}>Apuntarme</button>`
+                }
+                <button type="button" class="btn-madera" data-accion="guardar-prefs" data-hab="${hab.id}">Guardar preferencias</button>
+              </div>
+
+              <div class="mensaje-estado ${msg ? (msg.ok ? "msg-ok" : "msg-err") : ""}">${msg ? msg.texto : ""}</div>
+            </article>
+          `;
+        }).join("");
+
+        grid.querySelectorAll('input[type="checkbox"][data-hab]').forEach((chk) => {
+          chk.addEventListener("change", () => {
+            const habId = chk.getAttribute("data-hab");
+            const compi = chk.getAttribute("data-compi");
+            const hab = HABITACIONES_CONFIG.find((h) => h.id === habId);
+            const maxPrefs = hab.capacidad + 1;
+            const estado = reservas[habId];
+            const actual = new Set(estado.preferenciasPorPersona[yo.nombre] || []);
+
+            if (chk.checked) {
+              if (actual.size >= maxPrefs) {
+                chk.checked = false;
+                mensajesHab[habId] = { ok: false, texto: `Máximo ${maxPrefs} personas (capacidad + 1).` };
+                renderHabitaciones();
+                return;
+              }
+              actual.add(compi);
+            } else {
+              actual.delete(compi);
+            }
+
+            estado.preferenciasPorPersona[yo.nombre] = Array.from(actual);
+            mensajesHab[habId] = null;
+            guardarEstadoLocal();
+            renderHabitaciones();
+            renderTablaRegistro();
+          });
+        });
+
+        grid.querySelectorAll('button[data-accion]').forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const accion = btn.getAttribute("data-accion");
+            const habId = btn.getAttribute("data-hab");
+            const hab = HABITACIONES_CONFIG.find((h) => h.id === habId);
+            const estado = reservas[habId];
+
+            if (accion === "apuntar") {
+              if (yo.genero !== hab.genero) {
+                mensajesHab[habId] = { ok: false, texto: `Solo se admiten personas de género ${hab.genero}.` };
+                renderHabitaciones();
+                return;
+              }
+              if (estado.ocupantes.length >= hab.capacidad) {
+                mensajesHab[habId] = { ok: false, texto: "Habitación completa." };
+                renderHabitaciones();
+                return;
+              }
+              quitarDeOtrasHabitaciones(yo.nombre, hab.id);
+              if (!estado.ocupantes.includes(yo.nombre)) estado.ocupantes.push(yo.nombre);
+              mensajesHab[habId] = { ok: true, texto: `${yo.nombre} apuntado en ${hab.nombre}.` };
+              guardarEstadoLocal();
+              await sincronizarAppsScript({ accion: "apuntar", habitacionId: hab.id, habitacion: hab.nombre, persona: yo.nombre, genero: yo.genero });
+            } else if (accion === "salir") {
+              estado.ocupantes = estado.ocupantes.filter((n) => n !== yo.nombre);
+              mensajesHab[habId] = { ok: true, texto: `${yo.nombre} salió de ${hab.nombre}.` };
+              guardarEstadoLocal();
+              await sincronizarAppsScript({ accion: "salir", habitacionId: hab.id, habitacion: hab.nombre, persona: yo.nombre });
+            } else if (accion === "guardar-prefs") {
+              const prefs = estado.preferenciasPorPersona[yo.nombre] || [];
+              mensajesHab[habId] = { ok: true, texto: `Preferencias guardadas (${prefs.length}/${hab.capacidad + 1}).` };
+              guardarEstadoLocal();
+              await sincronizarAppsScript({ accion: "preferencias", habitacionId: hab.id, habitacion: hab.nombre, persona: yo.nombre, preferencias: prefs });
+            }
+
+            actualizarInfoPersona();
+            renderHabitaciones();
+            renderTablaRegistro();
+          });
+        });
+      }
+
+      function renderTablaRegistro() {
+        const tbody = document.getElementById("cuerpoRegistro");
+        tbody.innerHTML = HABITACIONES_CONFIG.map((hab) => {
+          const estado = reservas[hab.id];
+          const prefsResumen = Object.entries(estado.preferenciasPorPersona || {})
+            .filter(([, lista]) => Array.isArray(lista) && lista.length > 0)
+            .map(([quien, lista]) => `${quien} → ${lista.join(", ")}`)
+            .join(" · ");
+
+          return `
+            <tr>
+              <td><strong>${hab.nombre}</strong></td>
+              <td>${hab.genero}</td>
+              <td>${estado.ocupantes.length}/${hab.capacidad}</td>
+              <td>${estado.ocupantes.length ? estado.ocupantes.join(", ") : "Vacía"}</td>
+              <td>${prefsResumen || "—"}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("selectPersona").addEventListener("change", (e) => {
+        personaActiva = e.target.value;
+        actualizarInfoPersona();
+        renderHabitaciones();
+      });
+
+      document.getElementById("btnRecargar").addEventListener("click", async () => {
+        await cargarPersonas();
+        poblarDesplegable();
+        renderHabitaciones();
+        renderTablaRegistro();
+      });
+
+      (async () => {
+        cargarEstadoLocal();
+        await cargarPersonas();
+        poblarDesplegable();
+        renderHabitaciones();
+        renderTablaRegistro();
+      })();
+    })();
+  </script>
+</body>
+</html>
