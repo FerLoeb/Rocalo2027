@@ -1,26 +1,4 @@
-En tu `habitaciones.html` hay **3 fallos claros** que impiden que funcione como esperas:
 
-* **Falta `STORAGE_KEY`:** `cargarEstadoLocal()` y `guardarEstadoLocal()` usan `STORAGE_KEY`, pero la constante no está declarada en el script. Eso lanza un `ReferenceError` al arrancar y rompe el estado local.
-* **No se lee `Hab_config`:** tienes `HAB_CONFIG_CSV_URL` configurada, pero no existe ninguna función que la descargue ni que actualice `HABITACIONES_CONFIG`, por lo que siempre se pintan las habitaciones fijas del respaldo.
-* **No se lee `Hab_log`:** tienes `HAB_LOG_CSV_URL` configurada, pero no se reconstruyen `reservas` (ocupantes y preferencias) desde el CSV al abrir o pulsar **Actualizar**.
-
-
-
-### Cambios mínimos para arreglarlo
-
-1. **Declara `STORAGE_KEY` y el parser CSV general** junto a las URLs:
-```javascript
-const STORAGE_KEY = "rocalo_habitaciones_v1";
-
-```
-
-
-2. **Carga `Hab_config` antes de inicializar `reservas`** (y en el botón **Actualizar**), asegurándote de filtrar solo `CHICO` o `CHICA` y de inicializar `reservas[h.id]` para cada ID nuevo.
-3. **Reconstruye `reservas` desde `HAB_LOG_CSV_URL`** (si está publicada) aplicando cada fila en orden (`apuntar`, `salir`, `preferencias`) para que lo que ya esté en `Hab_log` aparezca en pantalla.
-
-### `habitaciones.html` corregido
-
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
