@@ -306,6 +306,11 @@
       font-size: 12.5px;
       color: var(--tinta-suave);
     }
+
+    .acciones-ficha {
+      display: flex;
+      gap: 8px;
+    }
   </style>
 </head>
 <body>
@@ -366,8 +371,11 @@
           </article>
 
           <div class="pie-ficha">
-            <span>Recuerda: si mueres (-100 pts), tu contrato queda anulado.</span>
-            <button type="button" class="btn-madera" id="btnSalir">Cerrar sesión</button>
+            <span id="estadoSync">Hoja1 + Hoja3</span>
+            <div class="acciones-ficha">
+              <button type="button" class="btn-madera" id="btnActualizar">Actualizar</button>
+              <button type="button" class="btn-madera" id="btnSalir">Cerrar sesión</button>
+            </div>
           </div>
         </div>
       </div>
@@ -378,10 +386,17 @@
     (function () {
       "use strict";
 
-      // Edita aquí los perfiles reales del fin de semana
-      const PERFILES = {
+      // Configura aquí las URLs CSV de Hoja1 (estado y puntos) y Hoja3 (rol, objetivo y misiones)
+      const PERFIL_CONFIG = {
+        hoja1CsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTEEN_tvfJhfeXnvFIcWHuMWXaMxGVLl0-fWqokGLOMgCf6-spJit2HkwZohUuDC_p9K8ByMNo-ncn2/pub?gid=0&single=true&output=csv",
+        // Sustituye el gid por el de tu Hoja3 publicada en CSV
+        hoja3CsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTEEN_tvfJhfeXnvFIcWHuMWXaMxGVLl0-fWqokGLOMgCf6-spJit2HkwZohUuDC_p9K8ByMNo-ncn2/pub?gid=502586581&single=true&output=csv"
+      };
+
+      // Respaldo local (también sirve para mapear contraseña -> agente si no pones columna Clave en Hoja3)
+      const PERFILES_RESPALDO = {
         DIEGO123: {
-          nombre: "Diego T.",
+          agente: "Diego T.",
           vivo: true,
           puntos: 800,
           rol: "El Confidente",
@@ -393,7 +408,7 @@
           ]
         },
         ELENA456: {
-          nombre: "Elena R.",
+          agente: "Elena R.",
           vivo: true,
           puntos: 1100,
           rol: "El Alguacil",
@@ -405,7 +420,7 @@
           ]
         },
         CARLOS789: {
-          nombre: "Carlos M.",
+          agente: "Carlos M.",
           vivo: false,
           puntos: 500,
           rol: "El Molinero",
@@ -418,52 +433,215 @@
       };
 
       const STORAGE_KEY = "pueblo_perfil_clave";
+      let claveActiva = null;
 
       const vistaLogin = document.getElementById("vistaLogin");
       const vistaPerfil = document.getElementById("vistaPerfil");
       const errorClave = document.getElementById("errorClave");
+      const estadoSync = document.getElementById("estadoSync");
 
-      function pintarPerfil(clave) {
-        const perfil = PERFILES[clave];
-        if (!perfil) return false;
+      function normalizar(texto = "") {
+        return texto
+          .toString()
+          .trim()
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+      }
 
-        document.getElementById("nombreJugador").textContent = perfil.nombre;
+      function parsearCSV(texto) {
+        const filas = [];
+        let fila = [];
+        let celda = "";
+        let enComillas = false;
+
+        for (let i = 0; i < texto.length; i++) {
+          const ch = texto[i];
+          const next = texto[i + 1];
+          if (ch === '"') {
+            if (enComillas && next === '"') {
+              celda += '"';
+              i++;
+            } else {
+              enComillas = !enComillas;
+            }
+          } else if (ch === "," && !enComillas) {
+            fila.push(celda.trim());
+            celda = "";
+          } else if ((ch === "\n" || ch === "\r") && !enComillas) {
+            if (ch === "\r" && next === "\n") i++;
+            fila.push(celda.trim());
+            if (fila.some((c) => c !== "")) filas.push(fila);
+            fila = [];
+            celda = "";
+          } else {
+            celda += ch;
+          }
+        }
+        if (celda.length > 0 || fila.length > 0) {
+          fila.push(celda.trim());
+          if (fila.some((c) => c !== "")) filas.push(fila);
+        }
+        return filas;
+      }
+
+      async function fetchCSV(url) {
+        if (!url) return null;
+        const sep = url.includes("?") ? "&" : "?";
+        const res = await fetch(`${url}${sep}_t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const csv = await res.text();
+        if (/^\s*<!doctype html|<html/i.test(csv)) throw new Error("Respuesta HTML");
+        return parsearCSV(csv);
+      }
+
+      // Hoja1: Agente | ESTADO | Puntos
+      function buscarEstadoEnHoja1(filas, nombreAgente) {
+        if (!Array.isArray(filas) || filas.length < 2) return null;
+        const headers = filas[0].map(normalizar);
+        const idxAgente = headers.findIndex((h) => ["agente", "jugador", "nombre"].includes(h));
+        const idxEstado = headers.findIndex((h) => h === "estado");
+        const idxPuntos = headers.findIndex((h) => ["puntos", "pts", "puntuacion"].includes(h));
+
+        const target = normalizar(nombreAgente);
+        for (const row of filas.slice(1)) {
+          const ag = String(row[idxAgente >= 0 ? idxAgente : 0] || "").trim();
+          if (!ag || normalizar(ag) !== target) continue;
+
+          const estRaw = normalizar(row[idxEstado >= 0 ? idxEstado : 1] || "vivo");
+          const muerto = estRaw.includes("muert") || estRaw === "dead" || estRaw === "0" || estRaw === "false";
+          const ptsNum = Number.parseFloat(String(row[idxPuntos >= 0 ? idxPuntos : 2] ?? "0").replace(",", ".").trim());
+
+          return {
+            agente: ag,
+            vivo: !muerto,
+            puntos: Number.isFinite(ptsNum) ? ptsNum : 0
+          };
+        }
+        return null;
+      }
+
+      // Hoja3: Clave (opcional) | Agente | Rol | Descripcion | Objetivo | Misiones (separadas por | o ;)
+      function buscarFichaEnHoja3(filas, clave, agenteRespaldo) {
+        if (!Array.isArray(filas) || filas.length < 2) return null;
+        const headers = filas[0].map(normalizar);
+        const idxClave = headers.findIndex((h) => ["clave", "password", "pass", "contrasena"].includes(h));
+        const idxAgente = headers.findIndex((h) => ["agente", "jugador", "nombre"].includes(h));
+        const idxRol = headers.findIndex((h) => ["rol", "personaje"].includes(h));
+        const idxDesc = headers.findIndex((h) => ["descripcion", "roldesc", "detalle"].includes(h));
+        const idxObj = headers.findIndex((h) => ["objetivo", "mata", "aquienmatas", "blanco"].includes(h));
+        const idxMis = headers.findIndex((h) => ["misiones", "misionesprincipales", "mision"].includes(h));
+
+        const claveNorm = normalizar(clave);
+        const agenteNorm = normalizar(agenteRespaldo);
+
+        for (const row of filas.slice(1)) {
+          const cRow = idxClave >= 0 ? normalizar(row[idxClave] || "") : "";
+          const aRow = idxAgente >= 0 ? normalizar(row[idxAgente] || "") : "";
+          const coincide = (claveNorm && cRow && cRow === claveNorm) || (agenteNorm && aRow && aRow === agenteNorm);
+          if (!coincide) continue;
+
+          const misionesRaw = idxMis >= 0 ? String(row[idxMis] || "") : "";
+          const misiones = misionesRaw
+            .split(/[|;\n]+/)
+            .map((m) => m.trim())
+            .filter(Boolean);
+
+          return {
+            agente: (idxAgente >= 0 ? String(row[idxAgente] || "").trim() : "") || agenteRespaldo,
+            rol: idxRol >= 0 ? String(row[idxRol] || "").trim() : "",
+            rolDesc: idxDesc >= 0 ? String(row[idxDesc] || "").trim() : "",
+            objetivo: idxObj >= 0 ? String(row[idxObj] || "").trim() : "",
+            misiones
+          };
+        }
+        return null;
+      }
+
+      function pintarFicha(datos, origenTexto) {
+        document.getElementById("nombreJugador").textContent = datos.agente;
 
         const badgeEstado = document.getElementById("badgeEstado");
-        badgeEstado.textContent = perfil.vivo ? "VIVO" : "MUERTO";
-        badgeEstado.className = "badge " + (perfil.vivo ? "badge-vivo" : "badge-muerto");
+        badgeEstado.textContent = datos.vivo ? "VIVO" : "MUERTO";
+        badgeEstado.className = "badge " + (datos.vivo ? "badge-vivo" : "badge-muerto");
 
-        document.getElementById("badgePuntos").textContent = perfil.puntos + " pts";
-        document.getElementById("rolTitulo").textContent = perfil.rol;
-        document.getElementById("rolDesc").textContent = perfil.rolDesc;
+        document.getElementById("badgePuntos").textContent = datos.puntos + " pts";
+        document.getElementById("rolTitulo").textContent = datos.rol || "Sin asignar";
+        document.getElementById("rolDesc").textContent = datos.rolDesc || "";
 
         const objEl = document.getElementById("objetivoTexto");
-        if (perfil.vivo) {
-          objEl.innerHTML = "<strong>" + perfil.objetivo + "</strong>";
+        if (datos.vivo) {
+          objEl.innerHTML = "<strong>" + (datos.objetivo || "Sin objetivo asignado") + "</strong>";
         } else {
           objEl.innerHTML = '<span class="objetivo-anulado">Anulado · Muerto no matas a nadie</span>';
         }
 
         const ul = document.getElementById("listaMisiones");
-        ul.innerHTML = perfil.misiones.map((m) => "<li>" + m + "</li>").join("");
+        const misiones = datos.misiones && datos.misiones.length ? datos.misiones : ["Sin misiones principales asignadas."];
+        ul.innerHTML = misiones.map((m) => "<li>" + m + "</li>").join("");
 
+        estadoSync.textContent = origenTexto;
         vistaLogin.style.display = "none";
         vistaPerfil.style.display = "block";
+      }
+
+      async function cargarPerfil(clave) {
+        const respaldo = PERFILES_RESPALDO[clave];
+        if (!respaldo) return false;
+
+        claveActiva = clave;
+        let hoja1Filas = null;
+        let hoja3Filas = null;
+        let fuentesOk = [];
+
+        try {
+          hoja1Filas = await fetchCSV(PERFIL_CONFIG.hoja1CsvUrl);
+          if (hoja1Filas) fuentesOk.push("Hoja1");
+        } catch (_e) {}
+
+        try {
+          hoja3Filas = await fetchCSV(PERFIL_CONFIG.hoja3CsvUrl);
+          if (hoja3Filas) fuentesOk.push("Hoja3");
+        } catch (_e) {}
+
+        const ficha3 = buscarFichaEnHoja3(hoja3Filas, clave, respaldo.agente);
+        const nombreAgente = (ficha3 && ficha3.agente) || respaldo.agente;
+        const estado1 = buscarEstadoEnHoja1(hoja1Filas, nombreAgente);
+
+        const datos = {
+          agente: (estado1 && estado1.agente) || nombreAgente,
+          vivo: estado1 ? estado1.vivo : respaldo.vivo,
+          puntos: estado1 ? estado1.puntos : respaldo.puntos,
+          rol: (ficha3 && ficha3.rol) || respaldo.rol,
+          rolDesc: (ficha3 && ficha3.rolDesc) || respaldo.rolDesc,
+          objetivo: (ficha3 && ficha3.objetivo) || respaldo.objetivo,
+          misiones: (ficha3 && ficha3.misiones.length) ? ficha3.misiones : respaldo.misiones
+        };
+
+        const hora = new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+        const etiqueta = fuentesOk.length ? `${fuentesOk.join(" + ")} · ${hora}` : `Respaldo local · ${hora}`;
+        pintarFicha(datos, etiqueta);
         return true;
       }
 
-      document.getElementById("formLogin").addEventListener("submit", (e) => {
+      document.getElementById("formLogin").addEventListener("submit", async (e) => {
         e.preventDefault();
         const clave = document.getElementById("inputClave").value.trim().toUpperCase();
-        if (!pintarPerfil(clave)) {
+        if (!PERFILES_RESPALDO[clave]) {
           errorClave.textContent = "Contraseña no válida. Revisa el sobre de tu cama.";
           return;
         }
         errorClave.textContent = "";
         try { sessionStorage.setItem(STORAGE_KEY, clave); } catch (_e) {}
+        await cargarPerfil(clave);
+      });
+
+      document.getElementById("btnActualizar").addEventListener("click", () => {
+        if (claveActiva) cargarPerfil(claveActiva);
       });
 
       document.getElementById("btnSalir").addEventListener("click", () => {
+        claveActiva = null;
         try { sessionStorage.removeItem(STORAGE_KEY); } catch (_e) {}
         document.getElementById("inputClave").value = "";
         vistaPerfil.style.display = "none";
@@ -472,7 +650,9 @@
 
       try {
         const guardada = sessionStorage.getItem(STORAGE_KEY);
-        if (guardada) pintarPerfil(guardada);
+        if (guardada && PERFILES_RESPALDO[guardada]) {
+          cargarPerfil(guardada);
+        }
       } catch (_e) {}
     })();
   </script>
