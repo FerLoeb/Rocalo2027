@@ -586,7 +586,7 @@
     <!-- 3. Sección Puntuacion (ESTRICTAMENTE INDIVIDUAL · 4 COLUMNAS) -->
     <section class="marco-madera" id="puntuacion" aria-label="Tabla de puntuación individual">
       <h2 class="titulo-seccion">PUNTUACIÓN INDIVIDUAL</h2>
-      <p class="subtitulo-seccion" id="subtituloRanking">Hoja1 (Tabla) · Clasificación por persona vía Google Sheets (CSV)</p>
+      <p class="subtitulo-seccion" id="subtituloRanking">A por el primer lugar</p>
 
       <!-- Pergamino de bloqueo cuando rankingPublico es false -->
       <div class="pergamino bloqueo-pergamino" id="panelBloqueoRanking" style="display:none;">
@@ -637,7 +637,7 @@
     <!-- 4. Sección Misiones secundarias (Hoja2: Secundarias) -->
     <section class="marco-madera" id="secundarias">
       <h2 class="titulo-seccion">MISIONES SECUNDARIAS</h2>
-      <p class="subtitulo-seccion" id="subtituloSecundarias">Hoja2 (Secundarias) · Recompensas variables según hoja</p>
+      <p class="subtitulo-seccion" id="subtituloSecundarias">Recompensas variables según hoja</p>
 
       <div class="barra-controles">
         <div class="grupo-botones" role="group" aria-label="Filtrar misiones secundarias">
@@ -671,28 +671,16 @@
             <li><strong>Muerte:</strong> -100 pts</li>
           </ul>
         </article>
-
         <article class="pergamino">
-          <h3>Camas, equipos y cierre</h3>
+          <h3>Normas de juego</h3>
           <ul class="lista-reglas">
-            <li>Cada cama tiene un sobre con tu nombre y la clave para <strong>mi-perfil.html</strong>.</li>
-            <li>Las misiones principales y tu objetivo están en tu perfil; las secundarias y el ranking individual, aquí.</li>
-            <li>En la tarde/noche se descubren los equipos: el equipo con más puntos gana una <strong>pista adicional</strong>.</li>
-            <li>Remate final con la <strong>prueba final en casa</strong>.</li>
+            <li>El juego es estrictamente individual.</li>
+            <li>Se permite la colaboración entre jugadores.</li>
+            <li>El objetivo es sobrevivir y acumular puntos.</li>
+            <li>Respetar las normas de seguridad y convivencia.</li>
           </ul>
-        </article>
       </div>
     </section>
-
-    <!-- 7. Bloque details plegado con mi-perfil.html -->
-    <details class="codigo-perfil">
-      <summary>Código completo de mi-perfil.html (copiar o descargar)</summary>
-      <div class="codigo-acciones">
-        <button type="button" class="btn-tabla" id="btnCopiarPerfil">Copiar mi-perfil.html</button>
-        <button type="button" class="btn-tabla" id="btnDescargarPerfil">Descargar mi-perfil.html</button>
-      </div>
-      <pre class="codigo-fuente" id="codigoMiPerfil"></pre>
-    </details>
   </main>
 
   <!-- 6. Modal de acceso a Perfil (mi-perfil.html) -->
@@ -784,10 +772,8 @@
       };
 
       const MISIONES_RESPALDO = [
-        { titulo: "El secreto del lavadero", zona: "Lavadero viejo", desc: "Localiza la inscripción bajo la piedra central antes de cenar.", pts: "+150 pts", estado: "en-curso" },
-        { titulo: "Campanadas a contrarreloj", zona: "Plaza mayor", desc: "Reunid una foto del grupo junto al reloj de la plaza.", pts: "+100 pts", estado: "completadas" },
-        { titulo: "Brindis en la taberna", zona: "Taberna", desc: "Consigue que un rival pronuncie la palabra 'campana' sin notarlo.", pts: "+120 pts", estado: "en-curso" },
-        { titulo: "Llave de la ermita", zona: "Ermita", desc: "Entrega el acertijo resuelto a la organización.", pts: "+200 pts", estado: "completadas" }
+        { titulo: "Error en la carga", zona: "-", desc: "Recarga la tabla", pts: "+0 pts", estado: "completada" },
+
       ];
 
       let rankingDesbloqueado = Boolean(RANKING_CONFIG.rankingPublico);
